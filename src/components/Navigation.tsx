@@ -35,7 +35,7 @@ export function Navigation() {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 w-full z-50 flex justify-between items-center px-5 md:px-14 py-6 md:py-9 bg-black/5 backdrop-blur-3xl"
+        className="fixed top-0 w-full z-50 flex justify-between items-center pl-5 md:pl-14 pr-7 xl:pr-11 py-6 md:py-9 bg-black/5 backdrop-blur-3xl"
       >
         <button
           onClick={() => setCurrentState("home")}
@@ -68,12 +68,9 @@ export function Navigation() {
         </div>
 
         <div className="flex items-center gap-4 md:gap-7">
-          <span className="hidden md:inline material-symbols-outlined text-[#e4e1ed]/60 cursor-pointer hover:text-primary transition-colors">
-            star_rate
-          </span>
           <button
             onClick={openProfile}
-            className="w-11 h-11 md:w-14 md:h-14 rounded-full border border-white/20 overflow-hidden bg-gradient-to-br from-white/10 to-white/0 hover:border-primary/60 transition-colors"
+            className="w-22 h-22 md:w-28 md:h-28 rounded-full border border-white/20 overflow-hidden bg-gradient-to-br from-white/10 to-white/0 hover:border-primary/60 transition-colors"
             aria-label="Open profile settings"
           >
             {activeProfile.avatarImage ? (

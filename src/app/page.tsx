@@ -27,7 +27,7 @@ function HomeView({
   return (
     <div className="relative min-h-screen bg-surface-container-lowest overflow-x-hidden">
       <Navigation />
-      <main className="relative h-screen pt-24 pb-8 md:pt-32 md:pb-10 px-5 md:px-20 lg:px-28 flex flex-col items-center justify-center overflow-hidden">
+      <main className="relative h-screen pt-40 pb-8 md:pt-52 md:pb-10 px-5 md:px-20 lg:px-28 flex flex-col items-center justify-center overflow-hidden">
         <BackgroundEffects />
         {role === "girlfriend" ? (
           <>
