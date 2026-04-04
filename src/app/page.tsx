@@ -1,65 +1,122 @@
-import Image from "next/image";
+"use client";
+
+import { AnimatePresence } from "framer-motion";
+import { useCallback, useEffect } from "react";
+import { BackgroundEffects } from "@/components/BackgroundEffects";
+import { DeliveringView } from "@/components/DeliveringView";
+import { EmotionInput } from "@/components/EmotionInput";
+import { Hero } from "@/components/Hero";
+import { Navigation } from "@/components/Navigation";
+import { OpenedPackageView } from "@/components/OpenedPackageView";
+import { OrbitTimeline } from "@/components/OrbitTimeline";
+import { PackingView } from "@/components/PackingView";
+import { ReceivedPackageView } from "@/components/ReceivedPackageView";
+import { SuccessView } from "@/components/SuccessView";
+import { useAppStore } from "@/store/appStore";
+import type { UserRole } from "@/store/appStore";
+
+function HomeView({
+  role,
+  packageReady,
+  onOpenPackage,
+}: {
+  role: UserRole;
+  packageReady: boolean;
+  onOpenPackage: () => void;
+}) {
+  return (
+    <div className="relative min-h-screen bg-surface-container-lowest overflow-x-hidden">
+      <Navigation />
+      <main className="relative h-screen pt-24 pb-8 md:pt-32 md:pb-10 px-5 md:px-20 lg:px-28 flex flex-col items-center justify-center overflow-hidden">
+        <BackgroundEffects />
+        {role === "girlfriend" ? (
+          <>
+            <Hero />
+            <EmotionInput />
+          </>
+        ) : (
+          <div className="relative z-20 w-full max-w-4xl text-center pt-8 md:pt-0">
+            <h1 className="font-headline text-4xl md:text-6xl text-ethereal-lavender italic">
+              已切换到接收者视角
+            </h1>
+            <p className="mt-5 text-white/60 tracking-[0.22em] text-sm md:text-lg">
+              {packageReady ? "你有一份等待拆开的情绪包裹" : "当前还没有新的情绪包裹"}
+            </p>
+            <button
+              onClick={onOpenPackage}
+              disabled={!packageReady}
+              className="mt-12 px-12 py-5 rounded-full border border-tertiary-fixed/30 bg-white/5 backdrop-blur-xl text-tertiary-fixed tracking-[0.26em] text-base md:text-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            >
+              查看包裹
+            </button>
+          </div>
+        )}
+      </main>
+      <OrbitTimeline />
+    </div>
+  );
+}
 
 export default function Home() {
+  const {
+    currentState,
+    currentRole,
+    packageReady,
+    setCurrentState,
+    markPackageReady,
+    emotionContent,
+    sendReply,
+  } = useAppStore();
+
+  useEffect(() => {
+    if (currentState === "home" && currentRole === "boyfriend" && packageReady) {
+      setCurrentState("received");
+      return;
+    }
+    if ((currentState === "received" || currentState === "opened") && currentRole === "girlfriend") {
+      setCurrentState("home");
+    }
+  }, [currentRole, currentState, packageReady, setCurrentState]);
+
+  const goDelivering = useCallback(() => setCurrentState("delivering"), [setCurrentState]);
+  const goSuccess = useCallback(() => {
+    markPackageReady();
+    setCurrentState("success");
+  }, [markPackageReady, setCurrentState]);
+  const goHomeFromSuccess = useCallback(() => setCurrentState("home"), [setCurrentState]);
+  const goOpened = useCallback(() => setCurrentState("opened"), [setCurrentState]);
+  const goReceived = useCallback(() => setCurrentState("received"), [setCurrentState]);
+
+  const handleReply = useCallback(
+    (message: string) => {
+      sendReply(message);
+      setTimeout(() => setCurrentState("home"), 1800);
+    },
+    [sendReply, setCurrentState],
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <AnimatePresence mode="wait">
+      {currentState === "home" && (
+        <HomeView
+          key="home"
+          role={currentRole}
+          packageReady={packageReady}
+          onOpenPackage={goReceived}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      )}
+
+      {currentState === "packing" && <PackingView key="packing" onComplete={goDelivering} />}
+
+      {currentState === "delivering" && <DeliveringView key="delivering" onComplete={goSuccess} />}
+
+      {currentState === "success" && <SuccessView key="success" onReset={goHomeFromSuccess} />}
+
+      {currentState === "received" && <ReceivedPackageView key="received" onOpen={goOpened} />}
+
+      {currentState === "opened" && (
+        <OpenedPackageView key="opened" emotionContent={emotionContent} onReply={handleReply} />
+      )}
+    </AnimatePresence>
   );
 }
