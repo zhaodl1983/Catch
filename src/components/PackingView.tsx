@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAppStore } from "@/store/appStore";
 import type { AIPayload } from "@/store/appStore";
+import { generateCyberBoyfriendReply, getDefaultCyberBoyfriendReply } from "@/lib/ai-service";
 
 interface PackingViewProps {
   onComplete: () => void;
@@ -11,53 +12,67 @@ interface PackingViewProps {
 
 const tunnelScaleY = [0.82, 1.1, 0.9, 1.2, 0.78];
 
-function buildMockPayload(content: string): AIPayload {
-  const text = content.toLowerCase();
-  const isTired = text.includes("累") || text.includes("tired") || text.includes("疲惫");
-  const isHappy = text.includes("开心") || text.includes("happy") || text.includes("高兴");
-
-  if (isTired) {
-    return {
-      instant_reply: "我已稳稳接住你的疲惫。他那边还在梦乡，如果他醒着肯定会想抱抱你。",
-      emotion_color: "tired",
-      care_guide: [
-        { type: "call", action: "打个电话", suggestion: "等他醒了第一句话说：辛苦啦，我的大功臣！" },
-        { type: "action", action: "点份外卖", suggestion: "帮她点一份热拿铁，加一份燕麦奶。" },
-        { type: "text", action: "留段语音", suggestion: "告诉 TA：你已经做得很好了，今天早点休息。" },
-      ],
-    };
-  }
-
-  if (isHappy) {
-    return {
-      instant_reply: "这份快乐我也收到了！我会把它存进星光里，等他醒来第一眼就能看见。",
-      emotion_color: "happy",
-      care_guide: [
-        { type: "text", action: "分享喜悦", suggestion: "回复 TA：你真棒！今晚我们视频庆祝一下？" },
-        { type: "action", action: "买束花", suggestion: "给 TA 订一束向日葵，庆祝这个高光时刻。" },
-        { type: "call", action: "晨间来电", suggestion: "起床后第一时间打个电话，把笑意延续下去。" },
-      ],
-    };
-  }
-
-  return {
-    instant_reply: "想哭就哭出来吧，我在这里陪着你。等太阳升起，他会接替我来拥抱你。",
-    emotion_color: "sad",
-    care_guide: [
-      { type: "call", action: "视频通话", suggestion: "不需要说太多，只要静静地听 TA 倾诉就好。" },
-      { type: "text", action: "暖心留言", suggestion: "发一段语音告诉 TA：无论发生什么，我都在你身后。" },
-      { type: "action", action: "送一杯热饮", suggestion: "在 TA 起床后送上一杯热可可，给早晨一点温度。" },
-    ],
-  };
-}
-
 export function PackingView({ onComplete }: PackingViewProps) {
   const { emotionContent, setAIPayload } = useAppStore();
+  const [isGenerating, setIsGenerating] = useState(true);
+  const [generationStatus, setGenerationStatus] = useState("正在唤醒赛博分身...");
 
   useEffect(() => {
-    setAIPayload(buildMockPayload(emotionContent));
-    const timeout = setTimeout(onComplete, 3200);
-    return () => clearTimeout(timeout);
+    let timeout: NodeJS.Timeout;
+
+    async function generateReply() {
+      try {
+        setIsGenerating(true);
+        setGenerationStatus("正在唤醒赛博分身...");
+
+        // 调用 AI 生成宇航的赛博分身回复
+        const reply = await generateCyberBoyfriendReply(emotionContent);
+
+        // 转换为 AIPayload 格式
+        const payload: AIPayload = {
+          instant_reply: reply.instant_reply,
+          emotion_color: reply.emotion === "angry" ? "tired" : reply.emotion === "happy" ? "happy" : reply.emotion === "sad" ? "sad" : "purple",
+          care_guide: reply.care_guide.map(guide => ({
+            type: guide.type === "hug" ? "action" : guide.type,
+            action: guide.type === "hug" ? "给个拥抱" : guide.type === "call" ? "打个电话" : guide.type === "text" ? "发条消息" : "行动起来",
+            suggestion: guide.suggestion,
+          })),
+        };
+
+        setAIPayload(payload);
+        setGenerationStatus("赛博分身已生成回复");
+
+        // 延迟 2 秒后完成，让用户看到状态更新
+        timeout = setTimeout(onComplete, 2000);
+      } catch (error) {
+        console.error("生成赛博分身回复失败:", error);
+
+        // 使用默认回复作为回退
+        const defaultReply = getDefaultCyberBoyfriendReply(emotionContent);
+        const payload: AIPayload = {
+          instant_reply: defaultReply.instant_reply,
+          emotion_color: defaultReply.emotion === "angry" ? "tired" : defaultReply.emotion === "happy" ? "happy" : defaultReply.emotion === "sad" ? "sad" : "purple",
+          care_guide: defaultReply.care_guide.map(guide => ({
+            type: guide.type === "hug" ? "action" : guide.type,
+            action: guide.type === "hug" ? "给个拥抱" : guide.type === "call" ? "打个电话" : guide.type === "text" ? "发条消息" : "行动起来",
+            suggestion: guide.suggestion,
+          })),
+        };
+
+        setAIPayload(payload);
+        setGenerationStatus("已使用默认回复");
+
+        timeout = setTimeout(onComplete, 1500);
+      } finally {
+        setIsGenerating(false);
+      }
+    }
+
+    generateReply();
+
+    return () => {
+      if (timeout) clearTimeout(timeout);
+    };
   }, [emotionContent, onComplete, setAIPayload]);
 
   return (
@@ -85,10 +100,10 @@ export function PackingView({ onComplete }: PackingViewProps) {
       </div>
 
       <header className="fixed top-0 w-full z-50 flex justify-between items-center px-10 py-11">
-        <div className="text-3xl font-serif italic text-primary tracking-tighter opacity-80">Catch</div>
+        <div className="text-3xl logo-serif uppercase tracking-[0.25em] text-ethereal-lavender opacity-80">Catch</div>
         <div className="flex items-center gap-4">
-          <span className="material-symbols-outlined text-primary/60 scale-90">location_on</span>
-          <span className="text-sm uppercase tracking-[0.22em] text-primary/40 font-semibold">Tokyo Node</span>
+          <span className="material-symbols-outlined text-primary/60 scale-90 animate-pulse">lock</span>
+          <span className="text-sm uppercase tracking-[0.22em] text-primary/40 font-semibold">加密中</span>
         </div>
       </header>
 
@@ -146,6 +161,23 @@ export function PackingView({ onComplete }: PackingViewProps) {
           <p className="mt-3 md:mt-6 font-headline font-light text-xs md:text-lg tracking-[0.24em] md:tracking-[0.34em] text-primary/40 uppercase">
             情感快递，穿越时空隧道
           </p>
+          <motion.div
+            className="mt-4 flex items-center justify-center gap-2 text-primary/60 text-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1, duration: 0.5 }}
+          >
+            {isGenerating && (
+              <motion.span
+                className="material-symbols-outlined text-base"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+              >
+                progress_activity
+              </motion.span>
+            )}
+            <span className="font-light tracking-wider">{generationStatus}</span>
+          </motion.div>
         </motion.div>
 
         <div className="absolute bottom-6 md:bottom-10 flex flex-col items-center gap-2 md:gap-4 opacity-40">

@@ -2,12 +2,16 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { useAppStore } from "@/store/appStore";
+import { useAppStore, type AIVoucherRecommendation } from "@/store/appStore";
 
 interface VoucherGeneratorProps {
   isOpen: boolean;
   onClose: () => void;
   emotionContent?: string;
+  aiRecommendations?: AIVoucherRecommendation[];
+  isLoading?: boolean;
+  onSelect?: (voucher: AIVoucherRecommendation) => void;
+  selectedVoucher?: AIVoucherRecommendation | null;
 }
 
 type VoucherType = "luosifen" | "hotpot" | "movie" | "custom";
@@ -56,6 +60,15 @@ const voucherTemplates: VoucherTemplate[] = [
   },
 ];
 
+// AI 推荐标签组件
+function AIRecommendedBadge() {
+  return (
+    <div className="absolute -top-2 -right-2 px-2 py-0.5 rounded-full bg-primary/30 border border-primary/40 text-[10px] text-primary font-medium tracking-wider">
+      AI 推荐
+    </div>
+  );
+}
+
 function colorClass(color: string) {
   if (color === "primary") return "from-primary/30 to-primary/5 text-primary";
   if (color === "secondary") return "from-secondary/30 to-secondary/5 text-secondary";
@@ -70,7 +83,15 @@ function borderColorClass(color: string) {
   return "border-white/20";
 }
 
-export function VoucherGenerator({ isOpen, onClose, emotionContent }: VoucherGeneratorProps) {
+export function VoucherGenerator({
+  isOpen,
+  onClose,
+  emotionContent,
+  aiRecommendations,
+  isLoading,
+  onSelect,
+  selectedVoucher: externalSelectedVoucher,
+}: VoucherGeneratorProps) {
   const [selectedTemplate, setSelectedTemplate] = useState<VoucherTemplate | null>(null);
   const [customContent, setCustomContent] = useState("");
   const [generated, setGenerated] = useState(false);
@@ -79,6 +100,14 @@ export function VoucherGenerator({ isOpen, onClose, emotionContent }: VoucherGen
 
   const senderName = currentRole === "boyfriend" ? profiles.boyfriend.displayName : profiles.girlfriend.displayName;
   const receiverName = currentRole === "boyfriend" ? profiles.girlfriend.displayName : profiles.boyfriend.displayName;
+
+  // 使用 AI 推荐或默认模板
+  const displayVouchers = aiRecommendations || voucherTemplates.map(t => ({
+    ...t,
+    reasoning: "",
+  }));
+
+  const isAIRecommended = !!aiRecommendations;
 
   const handleGenerate = () => {
     setStampAnimating(true);
@@ -95,7 +124,36 @@ export function VoucherGenerator({ isOpen, onClose, emotionContent }: VoucherGen
     onClose();
   };
 
-  const currentVoucher = selectedTemplate || voucherTemplates[0];
+  const handleSelectVoucher = (voucher: AIVoucherRecommendation | VoucherTemplate) => {
+    // 如果是 AI 推荐模式且有 onSelect 回调，直接返回选中的 voucher
+    if (onSelect && isAIRecommended) {
+      onSelect(voucher as AIVoucherRecommendation);
+      handleClose();
+      return;
+    }
+    // 否则使用传统模式（盖章生效）
+    setSelectedTemplate(voucher as VoucherTemplate);
+  };
+
+  const handleConfirmCustomVoucher = () => {
+    if (selectedTemplate?.id === "custom" && customContent.trim() && onSelect) {
+      const customVoucher: AIVoucherRecommendation = {
+        id: "custom",
+        icon: "redeem",
+        title: customContent.slice(0, 12),
+        subtitle: customContent,
+        stampText: "已生效",
+        color: "quaternary",
+        reasoning: "专属自定义约定",
+      };
+      onSelect(customVoucher);
+      handleClose();
+    }
+  };
+
+  const currentVoucher = externalSelectedVoucher
+    ? { ...externalSelectedVoucher, stampText: "已生效" }
+    : selectedTemplate || voucherTemplates[0];
   const displayTitle = selectedTemplate?.id === "custom" && customContent ? customContent.slice(0, 12) : currentVoucher.title;
 
   return (
@@ -144,37 +202,70 @@ export function VoucherGenerator({ isOpen, onClose, emotionContent }: VoucherGen
               {!generated ? (
                 <div className="space-y-8 md:space-y-12">
                   {/* Template Selection */}
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-                    {voucherTemplates.map((template, index) => (
-                      <motion.button
-                        key={template.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.05, duration: 0.5 }}
-                        onClick={() => setSelectedTemplate(template)}
-                        className={`group relative p-4 md:p-6 rounded-2xl border transition-all duration-500 text-left ${
-                          selectedTemplate?.id === template.id
-                            ? `bg-white/[0.08] ${borderColorClass(template.color)} shadow-lg`
-                            : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06] hover:border-white/20"
-                        }`}
-                      >
-                        <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br ${colorClass(template.color)} flex items-center justify-center mb-3`}>
-                          <span className="material-symbols-outlined text-lg md:text-xl">
-                            {template.icon}
-                          </span>
-                        </div>
-                        <h3 className="text-on-surface text-sm md:text-base font-medium tracking-wide mb-1">
-                          {template.title}
-                        </h3>
-                        <p className="text-on-surface-variant text-xs opacity-60">
-                          {template.subtitle}
-                        </p>
-                      </motion.button>
-                    ))}
+                  <div className="space-y-4">
+                    {isAIRecommended && (
+                      <div className="flex items-center gap-3 px-1">
+                        <span className="material-symbols-outlined text-primary text-lg">auto_awesome</span>
+                        <span className="text-primary/80 text-sm font-medium tracking-wide">AI 根据她的情绪和爱好为你推荐</span>
+                      </div>
+                    )}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                      {isLoading ? (
+                        // Loading skeleton
+                        Array.from({ length: 4 }).map((_, index) => (
+                          <motion.div
+                            key={`skeleton-${index}`}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: index * 0.05, duration: 0.5 }}
+                            className="p-4 md:p-6 rounded-2xl border border-white/10 bg-white/[0.03]"
+                          >
+                            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/5 animate-pulse mb-3" />
+                            <div className="h-4 bg-white/5 animate-pulse rounded mb-2" />
+                            <div className="h-3 bg-white/5 animate-pulse rounded w-3/4" />
+                          </motion.div>
+                        ))
+                      ) : (
+                        displayVouchers.map((voucher, index) => (
+                          <motion.button
+                            key={voucher.id}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: index * 0.05, duration: 0.5 }}
+                            onClick={() => handleSelectVoucher(voucher)}
+                            className={`group relative p-4 md:p-6 rounded-2xl border transition-all duration-500 text-left ${
+                              (externalSelectedVoucher?.id === voucher.id || selectedTemplate?.id === voucher.id)
+                                ? `bg-white/[0.08] ${borderColorClass(voucher.color)} shadow-lg`
+                                : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06] hover:border-white/20"
+                            }`}
+                          >
+                            {isAIRecommended && 'reasoning' in voucher && voucher.reasoning && (
+                              <AIRecommendedBadge />
+                            )}
+                            <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br ${colorClass(voucher.color)} flex items-center justify-center mb-3`}>
+                              <span className="material-symbols-outlined text-lg md:text-xl">
+                                {voucher.icon}
+                              </span>
+                            </div>
+                            <h3 className="text-on-surface text-sm md:text-base font-medium tracking-wide mb-1">
+                              {voucher.title}
+                            </h3>
+                            <p className="text-on-surface-variant text-xs opacity-60">
+                              {voucher.subtitle}
+                            </p>
+                            {isAIRecommended && 'reasoning' in voucher && voucher.reasoning && (
+                              <p className="mt-2 text-primary/50 text-[10px] italic">
+                                {voucher.reasoning}
+                              </p>
+                            )}
+                          </motion.button>
+                        ))
+                      )}
+                    </div>
                   </div>
 
-                  {/* Custom Input (if custom selected) */}
-                  {selectedTemplate?.id === "custom" && (
+                  {/* Custom Input (if custom selected in AI mode) */}
+                  {isAIRecommended && selectedTemplate?.id === "custom" && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
@@ -187,42 +278,57 @@ export function VoucherGenerator({ isOpen, onClose, emotionContent }: VoucherGen
                         className="w-full bg-white/[0.04] border border-white/15 rounded-2xl p-4 md:p-6 text-on-surface placeholder:text-on-surface-variant/40 resize-none outline-none focus:border-primary/50 transition-colors"
                         rows={3}
                       />
+                      <div className="flex justify-center">
+                        <motion.button
+                          onClick={handleConfirmCustomVoucher}
+                          disabled={!customContent.trim()}
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          className="px-8 py-3 rounded-full bg-primary/20 border border-primary/30 text-primary text-sm tracking-wider uppercase hover:bg-primary/30 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                        >
+                          确认选择
+                        </motion.button>
+                      </div>
                     </motion.div>
                   )}
 
-                  {/* Preview Card */}
-                  <div className="flex justify-center">
-                    <VoucherCard
-                      title={displayTitle}
-                      subtitle={currentVoucher.subtitle}
-                      stampText={currentVoucher.stampText}
-                      color={currentVoucher.color}
-                      senderName={senderName}
-                      receiverName={receiverName}
-                      stampAnimating={stampAnimating}
-                      isPreview
-                    />
-                  </div>
+                  {/* Preview Card - only show in traditional mode */}
+                  {!isAIRecommended && (
+                    <div className="flex justify-center">
+                      <VoucherCard
+                        title={displayTitle}
+                        subtitle={currentVoucher.subtitle}
+                        stampText={currentVoucher.stampText}
+                        color={currentVoucher.color}
+                        senderName={senderName}
+                        receiverName={receiverName}
+                        stampAnimating={stampAnimating}
+                        isPreview
+                      />
+                    </div>
+                  )}
 
-                  {/* Generate Button */}
-                  <div className="flex justify-center">
-                    <motion.button
-                      onClick={handleGenerate}
-                      disabled={!selectedTemplate || (selectedTemplate.id === "custom" && !customContent.trim())}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="group relative px-12 md:px-20 py-4 md:py-5 rounded-full bg-primary/20 border border-primary/30 backdrop-blur-xl overflow-hidden transition-all duration-500 hover:bg-primary/30 hover:shadow-[0_0_40px_rgba(124,93,255,0.2)] disabled:opacity-40 disabled:cursor-not-allowed"
-                    >
-                      <div className="relative flex items-center gap-3">
-                        <span className="material-symbols-outlined text-primary text-xl">
-                          verified
-                        </span>
-                        <span className="text-primary font-body text-base md:text-lg tracking-[0.2em] uppercase">
-                          盖章生效
-                        </span>
-                      </div>
-                    </motion.button>
-                  </div>
+                  {/* Generate Button - only show in traditional mode */}
+                  {!isAIRecommended && (
+                    <div className="flex justify-center">
+                      <motion.button
+                        onClick={handleGenerate}
+                        disabled={!selectedTemplate || (selectedTemplate.id === "custom" && !customContent.trim())}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="group relative px-12 md:px-20 py-4 md:py-5 rounded-full bg-primary/20 border border-primary/30 backdrop-blur-xl overflow-hidden transition-all duration-500 hover:bg-primary/30 hover:shadow-[0_0_40px_rgba(124,93,255,0.2)] disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        <div className="relative flex items-center gap-3">
+                          <span className="material-symbols-outlined text-primary text-xl">
+                            verified
+                          </span>
+                          <span className="text-primary font-body text-base md:text-lg tracking-[0.2em] uppercase">
+                            盖章生效
+                          </span>
+                        </div>
+                      </motion.button>
+                    </div>
+                  )}
                 </div>
               ) : (
                 /* Generated Success View */

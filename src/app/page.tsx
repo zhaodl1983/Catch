@@ -18,10 +18,12 @@ import type { UserRole } from "@/store/appStore";
 function HomeView({
   role,
   packageReady,
+  packageRead,
   onOpenPackage,
 }: {
   role: UserRole;
   packageReady: boolean;
+  packageRead: boolean;
   onOpenPackage: () => void;
 }) {
   return (
@@ -45,9 +47,14 @@ function HomeView({
             <button
               onClick={onOpenPackage}
               disabled={!packageReady}
-              className="mt-12 px-12 py-5 rounded-full border border-tertiary-fixed/30 bg-white/5 backdrop-blur-xl text-tertiary-fixed tracking-[0.26em] text-base md:text-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="mt-12 px-12 py-5 rounded-full border border-tertiary-fixed/30 bg-white/5 backdrop-blur-xl text-tertiary-fixed tracking-[0.26em] text-base md:text-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer relative"
             >
               查看包裹
+              {packageReady && !packageRead && (
+                <span className="absolute -top-2 -right-2 w-5 h-5 bg-primary rounded-full flex items-center justify-center shadow-[0_0_12px_rgba(147,125,255,0.6)] animate-bounce">
+                  <span className="w-2 h-2 bg-white rounded-full" />
+                </span>
+              )}
             </button>
           </div>
         )}
@@ -62,6 +69,7 @@ export default function Home() {
     currentState,
     currentRole,
     packageReady,
+    packageRead,
     setCurrentState,
     markPackageReady,
     emotionContent,
@@ -102,6 +110,7 @@ export default function Home() {
           key="home"
           role={currentRole}
           packageReady={packageReady}
+          packageRead={packageRead}
           onOpenPackage={goReceived}
         />
       )}

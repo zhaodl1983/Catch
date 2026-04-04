@@ -20,6 +20,16 @@ export interface UserProfile {
   bio: string;
 }
 
+export interface AIVoucherRecommendation {
+  id: string;
+  icon: string;
+  title: string;
+  subtitle: string;
+  stampText: string;
+  color: "primary" | "secondary" | "tertiary" | "quaternary";
+  reasoning: string;
+}
+
 export interface AIPayload {
   instant_reply: string;
   emotion_color: "tired" | "happy" | "sad" | "purple";
@@ -28,12 +38,14 @@ export interface AIPayload {
     action: string;
     suggestion: string;
   }>;
+  voucher_recommendations?: AIVoucherRecommendation[];
 }
 
 interface AppStore {
   currentState: AppState;
   currentRole: UserRole;
   packageReady: boolean;
+  packageRead: boolean;
   profiles: Record<UserRole, UserProfile>;
   emotionContent: string;
   replyContent: string;
@@ -45,6 +57,7 @@ interface AppStore {
   setReplyContent: (content: string) => void;
   setAIPayload: (payload: AIPayload) => void;
   markPackageReady: () => void;
+  markPackageRead: () => void;
   startEmotionFlow: () => void;
   sendReply: (content: string) => void;
   reset: () => void;
@@ -75,6 +88,7 @@ export const useAppStore = create<AppStore>()(
       currentState: "home",
       currentRole: "girlfriend",
       packageReady: false,
+      packageRead: false,
       profiles: defaultProfiles,
       emotionContent: "",
       replyContent: "",
@@ -94,15 +108,17 @@ export const useAppStore = create<AppStore>()(
       setEmotionContent: (content) => set({ emotionContent: content }),
       setReplyContent: (content) => set({ replyContent: content }),
       setAIPayload: (payload) => set({ aiPayload: payload }),
-      markPackageReady: () => set({ packageReady: true }),
+      markPackageReady: () => set({ packageReady: true, packageRead: false }),
+      markPackageRead: () => set({ packageRead: true }),
       startEmotionFlow: () =>
         set((state) => (state.currentRole === "girlfriend" ? { currentState: "packing" } : state)),
-      sendReply: (content) => set({ replyContent: content, packageReady: false }),
+      sendReply: (content) => set({ replyContent: content, packageReady: false, packageRead: false }),
       reset: () =>
         set({
           currentState: "home",
           currentRole: "girlfriend",
           packageReady: false,
+          packageRead: false,
           emotionContent: "",
           replyContent: "",
           aiPayload: null,
@@ -171,6 +187,11 @@ export const useAppStore = create<AppStore>()(
       partialize: (state) => ({
         profiles: state.profiles,
         currentRole: state.currentRole,
+        currentState: state.currentState,
+        packageReady: state.packageReady,
+        packageRead: state.packageRead,
+        emotionContent: state.emotionContent,
+        aiPayload: state.aiPayload,
       }),
     },
   ),

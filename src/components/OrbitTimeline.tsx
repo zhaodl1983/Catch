@@ -31,6 +31,45 @@ interface TimelineItem {
 
 const timelineData: TimelineItem[] = [
   {
+    id: "2026-04-11-0200",
+    mood: "angry",
+    moodLabel: "生气",
+    moodIcon: "mood_bad",
+    date: "2026.04.11",
+    time: "02:00",
+    summary: "哎，收到你的怒火啦，我已经把它们都锁进防爆箱。先去喝杯全糖波霸消消火。",
+    conversation: [
+      { from: "林冉", role: "sender", time: "02:00", content: "啊啊啊！这届甲方真的是绝了，需求改了十遍又改回来了！我现在只想吨吨吨一杯全糖波霸奶茶，把火压下去！气炸了！🤬" },
+      { from: "宇航", role: "receiver", time: "09:00", content: "宝，我在巴黎算出你现在需要糖分。已经写个脚本帮把那个限量版盲盒抢到了。🎁" },
+    ],
+  },
+  {
+    id: "2026-04-09-1930",
+    mood: "sad",
+    moodLabel: "难过",
+    moodIcon: "sentiment_sad",
+    date: "2026.04.09",
+    time: "19:30",
+    summary: "哎，收到你的委屈啦，稳稳接住。他那边现在正傍晚，如果他在肯定会给你披件外套。",
+    conversation: [
+      { from: "林冉", role: "sender", time: "19:30", content: "刚加完班回家，北京下雨了，好冷。突然好想你，好想你做的黄焖鸡。这个城市太大了，有时候觉得自己好渺小啊。😔" },
+      { from: "宇航", role: "receiver", time: "12:30", content: "昨晚经历了崩溃的加班？收到你的委屈啦。我现在正在为你复刻‘赛博黄焖鸡’，等它跨越时空来抱抱你。🍗" },
+    ],
+  },
+  {
+    id: "2026-04-05-1000",
+    mood: "normal",
+    moodLabel: "普通",
+    moodIcon: "sentiment_neutral",
+    date: "2026.04.05",
+    time: "10:00",
+    summary: "收到这份深夜的碳水诱惑啦！帮你稳稳封存，等她明天早上醒来，让她也闻闻巴黎可颂的香气。",
+    conversation: [
+      { from: "宇航", role: "sender", time: "10:00", content: "刚去那家打烊最晚的面包店买了刚出炉的热可颂。闻着好香啊，冉冉，好想分你一个。🥐" },
+      { from: "林冉", role: "receiver", time: "17:00", content: "宇航深夜的可颂我收到了，我也记得好好吃饭呀。你也去睡个懒觉吧，别总熬夜敲代码。🛌" },
+    ],
+  },
+  {
     id: "2026-04-04-2230",
     mood: "happy",
     moodLabel: "开心",
@@ -89,6 +128,19 @@ const timelineData: TimelineItem[] = [
       { from: "宇航", role: "receiver", time: "19:20", content: "抱歉，我在实验室开会手机静音，是我没提前说。" },
       { from: "林冉", role: "sender", time: "19:22", content: "我只是担心你，也怕自己被忽略。" },
       { from: "宇航", role: "receiver", time: "19:24", content: "明白了，以后我会先报平安。谢谢你愿意直说。" },
+    ],
+  },
+  {
+    id: "2026-03-20-travel",
+    mood: "happy",
+    moodLabel: "开心",
+    moodIcon: "sentiment_excited",
+    date: "2026.03.20",
+    time: "14:00",
+    summary: "真美好啊，这些甜蜜的记忆我已经妥善保管，随时可以重温。",
+    conversation: [
+      { from: "林冉", role: "sender", time: "14:00", content: "大理的天空太美了，Leica拍出来的照片根本不用调色。还有好吃的烤乳扇，你答应我下次带我去胡同‘考古’的。" },
+      { from: "宇航", role: "receiver", time: "14:05", content: "成交，我带上Leica拍猫，你负责‘考古’。把无名小胡同的故事都找出来。" },
     ],
   },
 ];

@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useAppStore } from "@/store/appStore";
+import { useAppStore, type AIVoucherRecommendation } from "@/store/appStore";
 import { VoucherGenerator } from "./VoucherGenerator";
+import { recommendVouchers, getDefaultVouchers } from "@/lib/ai-service";
 
 interface OpenedPackageViewProps {
   onReply: (message: string) => void;
@@ -11,22 +12,73 @@ interface OpenedPackageViewProps {
 }
 
 export function OpenedPackageView({ onReply, emotionContent }: OpenedPackageViewProps) {
-  const { aiPayload } = useAppStore();
+  const { aiPayload, profiles, markPackageRead } = useAppStore();
   const [showReply, setShowReply] = useState(false);
   const [replyMessage, setReplyMessage] = useState("");
   const [sent, setSent] = useState(false);
   const [showVoucher, setShowVoucher] = useState(false);
+  const [aiRecommendations, setAiRecommendations] = useState<AIVoucherRecommendation[]>([]);
+  const [selectedVoucher, setSelectedVoucher] = useState<AIVoucherRecommendation | null>(null);
+  const [isLoadingRecommendations, setIsLoadingRecommendations] = useState(true);
+  const [recommendError, setRecommendError] = useState<string | null>(null);
+
+  // 标记为已读
+  useEffect(() => {
+    markPackageRead();
+  }, [markPackageRead]);
+
+  // 获取 AI 兑换券推荐
+  useEffect(() => {
+    async function fetchRecommendations() {
+      if (!emotionContent) {
+        setAiRecommendations(getDefaultVouchers());
+        setIsLoadingRecommendations(false);
+        return;
+      }
+
+      try {
+        setIsLoadingRecommendations(true);
+        setRecommendError(null);
+        const girlfriendBio = profiles.girlfriend.bio;
+        const recommendations = await recommendVouchers(emotionContent, girlfriendBio);
+        setAiRecommendations(recommendations);
+      } catch (error) {
+        console.error("获取 AI 推荐失败:", error);
+        setRecommendError("AI 推荐加载失败，使用默认模板");
+        setAiRecommendations(getDefaultVouchers());
+      } finally {
+        setIsLoadingRecommendations(false);
+      }
+    }
+
+    fetchRecommendations();
+  }, [emotionContent, profiles.girlfriend.bio]);
 
   useEffect(() => {
     if (sent) {
-      const timer = setTimeout(() => onReply(replyMessage), 1300);
+      const timer = setTimeout(() => {
+        // 构建包含兑换券的完整回复
+        let fullMessage = replyMessage;
+        if (selectedVoucher) {
+          fullMessage += `\n\n---\n🎫 附上一张时空兑换券：\n【${selectedVoucher.title}】\n${selectedVoucher.subtitle}`;
+        }
+        onReply(fullMessage);
+      }, 1300);
       return () => clearTimeout(timer);
     }
-  }, [onReply, replyMessage, sent]);
+  }, [onReply, replyMessage, sent, selectedVoucher]);
 
   const handleSend = () => {
-    if (!replyMessage.trim()) return;
+    if (!replyMessage.trim() && !selectedVoucher) return;
     setSent(true);
+  };
+
+  const handleVoucherSelect = (voucher: AIVoucherRecommendation) => {
+    setSelectedVoucher(voucher);
+  };
+
+  const handleRemoveVoucher = () => {
+    setSelectedVoucher(null);
   };
 
   return (
@@ -72,27 +124,88 @@ export function OpenedPackageView({ onReply, emotionContent }: OpenedPackageView
               <h2 className="text-on-surface-variant font-body text-xs md:text-base tracking-[0.22em] md:tracking-[0.4em] uppercase opacity-40 font-medium">发送时空兑换券</h2>
               <div className="h-[1px] flex-1 max-w-[100px] bg-gradient-to-r from-white/20 to-transparent" />
             </div>
-            <motion.button
-              onClick={() => setShowVoucher(true)}
-              className="group relative w-full max-w-md mx-auto overflow-hidden bg-white/[0.04] backdrop-blur-3xl border border-white/10 p-6 md:p-10 rounded-2xl md:rounded-[2.4rem] transition-all duration-700 hover:bg-white/[0.08] hover:border-primary/30 flex flex-col items-center gap-4 md:gap-6 shadow-xl cursor-pointer"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
-            >
-              <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 text-primary flex items-center justify-center group-hover:scale-110 transition-transform duration-700 shadow-inner shadow-primary/20">
-                <span className="material-symbols-outlined text-3xl md:text-5xl">redeem</span>
-              </div>
-              <div className="text-center">
-                <h3 className="text-on-surface font-headline text-lg md:text-2xl mb-2 font-medium tracking-wide">生成兑换券</h3>
-                <p className="text-on-surface-variant text-sm md:text-base opacity-50 tracking-wide font-light">一张跨越时空的约定，下次相见时兑现</p>
-              </div>
-              <div className="flex items-center gap-2 mt-2 text-primary/60 text-xs md:text-sm tracking-[0.15em]">
-                <span>点击创建</span>
-                <span className="material-symbols-outlined text-base">arrow_forward</span>
-              </div>
-            </motion.button>
+
+            {/* 错误提示 */}
+            {recommendError && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center text-secondary/60 text-sm"
+              >
+                {recommendError}
+              </motion.div>
+            )}
+
+            {/* 已选中的兑换券预览 */}
+            {selectedVoucher ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="relative w-full max-w-md mx-auto"
+              >
+                <div className="bg-white/[0.06] backdrop-blur-3xl border border-primary/30 p-5 md:p-8 rounded-2xl md:rounded-[2rem]">
+                  <div className="flex items-start gap-4">
+                    <div className={`w-12 h-12 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-${selectedVoucher.color === 'quaternary' ? 'white/20' : selectedVoucher.color + '/30'} to-${selectedVoucher.color === 'quaternary' ? 'white/5' : selectedVoucher.color + '/5'} flex items-center justify-center flex-shrink-0`}>
+                      <span className={`material-symbols-outlined text-xl md:text-2xl ${selectedVoucher.color === 'quaternary' ? 'text-white/80' : 'text-' + selectedVoucher.color}`}>
+                        {selectedVoucher.icon}
+                      </span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="px-2 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-medium tracking-wider">AI 推荐</span>
+                      </div>
+                      <h3 className="text-on-surface font-headline text-base md:text-lg font-medium tracking-wide truncate">{selectedVoucher.title}</h3>
+                      <p className="text-on-surface-variant text-sm opacity-60 truncate">{selectedVoucher.subtitle}</p>
+                    </div>
+                    <button
+                      onClick={handleRemoveVoucher}
+                      className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/40 hover:text-white/80 hover:border-white/40 transition-colors flex-shrink-0"
+                    >
+                      <span className="material-symbols-outlined text-base">close</span>
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            ) : (
+              <motion.button
+                onClick={() => setShowVoucher(true)}
+                disabled={isLoadingRecommendations}
+                className="group relative w-full max-w-md mx-auto overflow-hidden bg-white/[0.04] backdrop-blur-3xl border border-white/10 p-6 md:p-10 rounded-2xl md:rounded-[2.4rem] transition-all duration-700 hover:bg-white/[0.08] hover:border-primary/30 flex flex-col items-center gap-4 md:gap-6 shadow-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={!isLoadingRecommendations ? { y: -8, scale: 1.02 } : {}}
+                whileTap={!isLoadingRecommendations ? { scale: 0.96 } : {}}
+              >
+                <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 text-primary flex items-center justify-center group-hover:scale-110 transition-transform duration-700 shadow-inner shadow-primary/20">
+                  {isLoadingRecommendations ? (
+                    <motion.span
+                      className="material-symbols-outlined text-3xl md:text-5xl"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                    >
+                      progress_activity
+                    </motion.span>
+                  ) : (
+                    <span className="material-symbols-outlined text-3xl md:text-5xl">redeem</span>
+                  )}
+                </div>
+                <div className="text-center">
+                  <h3 className="text-on-surface font-headline text-lg md:text-2xl mb-2 font-medium tracking-wide">
+                    {isLoadingRecommendations ? "AI 正在推荐..." : "选择兑换券"}
+                  </h3>
+                  <p className="text-on-surface-variant text-sm md:text-base opacity-50 tracking-wide font-light">
+                    {isLoadingRecommendations ? "根据她的情绪和爱好生成中" : "AI 为你推荐了适合的时空约定"}
+                  </p>
+                </div>
+                {!isLoadingRecommendations && (
+                  <div className="flex items-center gap-2 mt-2 text-primary/60 text-xs md:text-sm tracking-[0.15em]">
+                    <span>点击选择</span>
+                    <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  </div>
+                )}
+              </motion.button>
+            )}
           </div>
 
           <div className="w-full flex flex-col items-center gap-6 md:gap-10">
@@ -154,6 +267,10 @@ export function OpenedPackageView({ onReply, emotionContent }: OpenedPackageView
         isOpen={showVoucher}
         onClose={() => setShowVoucher(false)}
         emotionContent={emotionContent}
+        aiRecommendations={aiRecommendations}
+        isLoading={isLoadingRecommendations}
+        onSelect={handleVoucherSelect}
+        selectedVoucher={selectedVoucher}
       />
 
       <div className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] mix-blend-overlay">

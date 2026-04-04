@@ -39,7 +39,7 @@ export function Navigation() {
       >
         <button
           onClick={() => setCurrentState("home")}
-          className="text-3xl md:text-4xl tracking-[0.2em] md:tracking-[0.25em] text-[#e4e1ed] logo-serif uppercase cursor-pointer"
+          className="text-3xl logo-serif uppercase tracking-[0.25em] text-ethereal-lavender cursor-pointer transition-opacity hover:opacity-80"
         >
           Catch
         </button>

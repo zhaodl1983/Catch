@@ -1,12 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useAppStore } from "@/store/appStore";
 
 interface SuccessViewProps {
   onReset: () => void;
 }
 
 export function SuccessView({ onReset }: SuccessViewProps) {
+  const { aiPayload, profiles, currentRole } = useAppStore();
+  const senderName = currentRole === "girlfriend" ? profiles.girlfriend.displayName : profiles.boyfriend.displayName;
+  const receiverName = currentRole === "girlfriend" ? profiles.boyfriend.displayName : profiles.girlfriend.displayName;
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -31,7 +36,7 @@ export function SuccessView({ onReset }: SuccessViewProps) {
       </div>
 
       <header className="fixed top-0 w-full z-50 flex justify-between items-center px-10 py-11">
-        <div className="text-3xl font-serif italic text-primary tracking-tighter opacity-80">Catch</div>
+        <div className="text-3xl logo-serif uppercase tracking-[0.25em] text-ethereal-lavender opacity-80">Catch</div>
         <div className="flex items-center gap-4">
           <span className="material-symbols-outlined text-primary/60 scale-90">check_circle</span>
           <span className="text-sm uppercase tracking-[0.22em] text-primary/40 font-semibold">投递成功</span>
@@ -73,6 +78,51 @@ export function SuccessView({ onReset }: SuccessViewProps) {
             跨越时空的共鸣，已稳稳落入TA的心房。
           </p>
         </motion.div>
+
+        {/* AI 赛博回响回复 */}
+        {aiPayload?.instant_reply && (
+          <motion.div
+            className="mt-8 md:mt-12 max-w-2xl mx-auto px-6"
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
+          >
+            <div className="relative bg-white/[0.03] backdrop-blur-3xl border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-10">
+              {/* 装饰元素 */}
+              <div className="absolute -top-3 -left-3 w-6 h-6 border-t border-l border-primary/30" />
+              <div className="absolute -bottom-3 -right-3 w-6 h-6 border-b border-r border-primary/30" />
+
+              {/* 头像和名称 */}
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-secondary/30 to-secondary/5 flex items-center justify-center border border-secondary/20">
+                  <span className="material-symbols-outlined text-secondary text-lg md:text-xl">
+                    auto_awesome
+                  </span>
+                </div>
+                <div>
+                  <p className="text-on-surface font-medium text-sm md:text-base">{receiverName}的赛博回响</p>
+                  <p className="text-on-surface-variant text-xs opacity-50">刚刚</p>
+                </div>
+              </div>
+
+              {/* 回复内容 */}
+              <blockquote className="relative">
+                <span className="absolute -top-2 -left-2 text-primary/20 text-4xl md:text-6xl font-serif">"</span>
+                <p className="text-on-surface font-headline text-lg md:text-2xl leading-relaxed tracking-wide pl-4 md:pl-6 italic">
+                  {aiPayload.instant_reply}
+                </p>
+                <span className="absolute -bottom-6 -right-2 text-primary/20 text-4xl md:text-6xl font-serif">"</span>
+              </blockquote>
+
+              {/* 底部装饰线 */}
+              <div className="mt-6 pt-4 border-t border-white/5">
+                <p className="text-on-surface-variant text-xs md:text-sm opacity-40 text-center">
+                  当{receiverName}醒来时，会第一时间收到这份心意
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
 
         <motion.div className="mt-8 md:mt-20" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.8, duration: 0.8 }}>
           <motion.button

@@ -50,7 +50,7 @@ export function DeliveringView({ onComplete }: DeliveringViewProps) {
       </div>
 
       <header className="fixed top-0 w-full z-50 flex justify-between items-center px-10 py-11">
-        <div className="text-3xl font-serif italic text-primary tracking-tighter opacity-80">Catch</div>
+        <div className="text-3xl logo-serif uppercase tracking-[0.25em] text-ethereal-lavender opacity-80">Catch</div>
         <div className="flex items-center gap-4">
           <span className="material-symbols-outlined text-primary/60 scale-90">sync</span>
           <span className="text-sm uppercase tracking-[0.22em] text-primary/40 font-semibold">传输中</span>
