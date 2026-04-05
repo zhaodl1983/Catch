@@ -1,0 +1,198 @@
+@import "tailwindcss" source(none);
+@source "../**/*.{js,jsx,ts,tsx,mdx}";
+
+:root {
+  --background: #0d0d15;
+  --foreground: #e4e1ed;
+  --surface: #13131b;
+  --surface-dim: #13131b;
+  --surface-bright: #393842;
+  --surface-container: #1f1f27;
+  --surface-container-low: #1b1b23;
+  --surface-container-lowest: #0d0d15;
+  --surface-container-high: #292932;
+  --surface-container-highest: #34343d;
+  --surface-variant: #34343d;
+  --on-surface-variant: #c9c4d8;
+  --primary: #cabeff;
+  --primary-container: #937dff;
+  --on-primary: #31009a;
+  --on-primary-container: #2a0088;
+  --primary-fixed: #e6deff;
+  --primary-fixed-dim: #cabeff;
+  --secondary: #ffb692;
+  --secondary-container: #703b1f;
+  --on-secondary: #512308;
+  --on-secondary-container: #f1a783;
+  --secondary-fixed: #ffdbcb;
+  --secondary-fixed-dim: #ffb692;
+  --tertiary: #dbc48e;
+  --tertiary-container: #bea975;
+  --tertiary-fixed: #f8e0a8;
+  --tertiary-fixed-dim: #dbc48e;
+  --on-tertiary: #3c2f06;
+  --on-tertiary-container: #4c3e14;
+  --outline: #938ea1;
+  --outline-variant: #484555;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --inverse-surface: #e4e1ed;
+  --inverse-on-surface: #302f39;
+  --inverse-primary: #603de2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary: var(--on-primary);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-primary-fixed-dim: var(--primary-fixed-dim);
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary: var(--on-secondary);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-secondary-fixed: var(--secondary-fixed);
+  --color-secondary-fixed-dim: var(--secondary-fixed-dim);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-tertiary-fixed: var(--tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--tertiary-fixed-dim);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-inverse-primary: var(--inverse-primary);
+
+  --font-headline: "Shippori Mincho", "Noto Serif SC", serif;
+  --font-calligraphy: "ZCOOL XiaoWei", "Ma Shan Zheng", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background-color: var(--surface-container-lowest);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+html {
+  font-size: 17px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: normal;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+}
+
+.gaseous-blur {
+  background: radial-gradient(circle at center, rgba(124, 93, 255, 0.15) 0%, transparent 70%);
+}
+
+.stardust-glow {
+  text-shadow: 0 0 20px rgba(124, 93, 255, 0.15), 0 0 40px rgba(124, 93, 255, 0.05);
+}
+
+.text-ethereal-lavender {
+  background: linear-gradient(180deg, #f8f7ff 0%, #e6deff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nebula-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(124, 93, 255, 0.45) 0%, rgba(20, 20, 60, 0.6) 40%, transparent 80%);
+  animation: nebula-pulse 12s ease-in-out infinite alternate;
+}
+
+@keyframes nebula-pulse {
+  from {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(1.15);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.logo-serif {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 200;
+  font-style: italic;
+}
+
+.line-height-relaxed {
+  line-height: 2.2;
+}
+
+.tracking-ethereal {
+  letter-spacing: 0.4em;
+}
+
+.tracking-breath {
+  letter-spacing: 0.25em;
+}
+
+.timeline-tooltip {
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.group:hover .timeline-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
