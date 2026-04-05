@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;700&amp;family=Manrope:wght@200;300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "secondary-fixed-dim": "#ffb692",
+                  "secondary-fixed": "#ffdbcb",
+                  "on-primary-fixed": "#1c0062",
+                  "inverse-surface": "#e4e1ed",
+                  "on-tertiary": "#3c2f06",
+                  "surface-bright": "#393842",
+                  "outline": "#938ea1",
+                  "tertiary-container": "#bea975",
+                  "on-primary-fixed-variant": "#4717ca",
+                  "surface-container-high": "#292932",
+                  "primary": "#cabeff",
+                  "on-tertiary-container": "#4c3e14",
+                  "surface-container": "#1f1f27",
+                  "surface-container-highest": "#34343d",
+                  "surface-tint": "#cabeff",
+                  "surface-container-low": "#1b1b23",
+                  "outline-variant": "#484555",
+                  "background": "#13131b",
+                  "surface-dim": "#13131b",
+                  "on-primary-container": "#2a0088",
+                  "error": "#ffb4ab",
+                  "surface-container-lowest": "#0d0d15",
+                  "surface": "#13131b",
+                  "surface-variant": "#34343d",
+                  "on-secondary-fixed": "#341100",
+                  "on-surface-variant": "#c9c4d8",
+                  "on-secondary-fixed-variant": "#6d391d",
+                  "secondary-container": "#703b1f",
+                  "on-error": "#690005",
+                  "error-container": "#93000a",
+                  "on-error-container": "#ffdad6",
+                  "primary-container": "#937dff",
+                  "primary-fixed": "#e6deff",
+                  "on-surface": "#e4e1ed",
+                  "on-tertiary-fixed": "#241a00",
+                  "on-tertiary-fixed-variant": "#54451b",
+                  "inverse-on-surface": "#302f39",
+                  "on-secondary-container": "#f1a783",
+                  "secondary": "#ffb692",
+                  "on-primary": "#31009a",
+                  "on-background": "#e4e1ed",
+                  "inverse-primary": "#603de2",
+                  "tertiary": "#dbc48e",
+                  "primary-fixed-dim": "#cabeff",
+                  "tertiary-fixed-dim": "#dbc48e",
+                  "on-secondary": "#512308",
+                  "tertiary-fixed": "#f8e0a8"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "fontFamily": {
+                  "headline": ["Noto Serif"],
+                  "body": ["Manrope"],
+                  "label": ["Manrope"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #0d0d15;
+      font-family: 'Manrope', sans-serif;
+    }
+    .gaseous-glow-1 {
+      background: radial-gradient(circle, rgba(255, 179, 142, 0.15) 0%, rgba(255, 179, 142, 0) 70%);
+    }
+    .gaseous-glow-2 {
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0) 70%);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="text-on-surface selection:bg-primary/30 min-h-screen overflow-x-hidden">
+<!-- Ambient Blobs -->
+<div class="fixed top-[-10%] right-[-10%] w-[60vw] h-[60vw] gaseous-glow-1 -z-10 blur-[120px]"></div>
+<div class="fixed bottom-[-10%] left-[-5%] w-[50vw] h-[50vw] gaseous-glow-2 -z-10 blur-[100px]"></div>
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-12 py-6 bg-white/3 dark:bg-black/5 backdrop-blur-3xl">
+<div class="text-2xl font-light tracking-[0.2em] text-[#e4e1ed] font-['Noto_Serif'] uppercase">Catch</div>
+<div class="flex items-center gap-8">
+<div class="hidden md:flex gap-10 font-['Noto_Serif'] tracking-widest uppercase text-sm">
+<a class="text-[#7C5DFF] drop-shadow-[0_0_10px_rgba(124,93,255,0.4)] transition-all duration-700 ease-out hover:bg-white/5 px-2 py-1 rounded-sm" href="#">恢复</a>
+<a class="text-[#e4e1ed]/60 transition-all duration-700 ease-out hover:bg-white/5 px-2 py-1 rounded-sm" href="#">洞察</a>
+<a class="text-[#e4e1ed]/60 transition-all duration-700 ease-out hover:bg-white/5 px-2 py-1 rounded-sm" href="#">日志</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-[#e4e1ed]/60 cursor-pointer hover:text-primary transition-colors">star_rate</span>
+<span class="material-symbols-outlined text-[#e4e1ed]/60 cursor-pointer hover:text-primary transition-colors">settings</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-white/10 overflow-hidden">
+<img alt="User profile silhouette" class="w-full h-full object-cover" data-alt="minimalist abstract silhouette of a person in ethereal soft purple and gold lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIdVAeJ0AOoFzQfjlOpVr2lh6mSKf_zoACPJ2izB3Ii7WzwEsKSW1q1Vn-biihzWHzOWgaugT_GTqQWhH-Bn0g3db4NaX8TVuYurCIWtM74ec_1DPg8FZnMY-Lzv0EpVlN0ziIBLQ-ejnWm5VBBRCxygStKV_uiGfJUg2IPjb-qz2ATMqQogWIPgwY4IC6ApacWVoPqiii2jv3JdFH9vdoAh2hgeAChoJmkKx9cneLmMPf93h5h_AaSWLnD_m-BwFyBuAAnX2hhsnI"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-6 top-1/2 -translate-y-1/2 w-20 rounded-[3rem] border border-white/5 bg-white/3 dark:bg-slate-900/10 backdrop-blur-3xl z-40 hidden lg:flex flex-col items-center py-10 shadow-[0_0_40px_rgba(124,93,255,0.1)]">
+<div class="mb-10 text-center">
+<span class="material-symbols-outlined text-[#7C5DFF] text-3xl mb-2">flare</span>
+</div>
+<nav class="flex flex-col items-center gap-2">
+<div class="flex items-center justify-center bg-[#7C5DFF]/10 text-[#7C5DFF] rounded-full w-12 h-12 mb-4 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex items-center justify-center text-[#e4e1ed]/40 w-12 h-12 mb-4 cursor-pointer hover:text-[#FFB38E] transition-colors duration-500">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</div>
+<div class="flex items-center justify-center text-[#e4e1ed]/40 w-12 h-12 mb-4 cursor-pointer hover:text-[#FFB38E] transition-colors duration-500">
+<span class="material-symbols-outlined" data-icon="waves">waves</span>
+</div>
+<div class="flex items-center justify-center text-[#e4e1ed]/40 w-12 h-12 mb-4 cursor-pointer hover:text-[#FFB38E] transition-colors duration-500">
+<span class="material-symbols-outlined" data-icon="bedtime">bedtime</span>
+</div>
+</nav>
+<button class="mt-auto text-[10px] uppercase tracking-tighter text-[#7C5DFF] font-bold vertical-text rotate-180">同步心跳</button>
+</aside>
+<!-- Main Content Area -->
+<main class="pt-32 pb-24 px-6 md:px-24 lg:pl-40 lg:pr-24 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<header class="mb-16">
+<div class="flex items-center gap-3 mb-4">
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#D4AF37]"></span>
+<span class="text-tertiary text-xs tracking-[0.3em] font-label uppercase">Morning Luxe • 晨曦之愈</span>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl font-light tracking-tight leading-tight mb-6">
+        你的伴侣昨晚留下了一段<span class="text-[#FFB38E] italic">情绪</span>。
+      </h1>
+<p class="font-body text-on-surface-variant text-lg max-w-xl leading-relaxed">
+        晨曦微露，空气中弥漫着尚未散去的思绪。通过这份治愈指南，重新连接彼此的心灵脉动。
+      </p>
+</header>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+<!-- Care Guide Summary Card (Glass Panel) -->
+<div class="md:col-span-8 glass-panel rounded-3xl p-8 md:p-12 relative overflow-hidden group">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-[#7C5DFF]/5 blur-[80px] rounded-full group-hover:bg-[#7C5DFF]/10 transition-colors duration-1000"></div>
+<div class="flex justify-between items-start mb-12">
+<div>
+<h2 class="font-headline text-3xl mb-2">Care Guide Summary</h2>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant/60">Soul Insight • 今日概览</p>
+</div>
+<div class="p-3 rounded-full border border-white/10 bg-white/5 backdrop-blur-md">
+<span class="material-symbols-outlined text-[#FFB38E]">light_mode</span>
+</div>
+</div>
+<div class="space-y-8">
+<div class="flex gap-6 items-start">
+<div class="w-px h-16 bg-gradient-to-b from-[#FFB38E] to-transparent"></div>
+<div>
+<h3 class="font-body text-xl text-on-surface mb-2">情绪状态</h3>
+<p class="text-on-surface-variant font-light leading-relaxed">
+                他们今天觉得<span class="text-secondary">新宿的雨天</span>让人有些压抑。那是一种淡淡的蓝色忧郁，夹杂着对宁静的渴望。
+              </p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="w-px h-16 bg-gradient-to-b from-primary to-transparent"></div>
+<div>
+<h3 class="font-body text-xl text-on-surface mb-2">愈合建议</h3>
+<p class="text-on-surface-variant font-light leading-relaxed">
+                建议进行低强度的听觉互动。轻柔的雨声或是一段长达五分钟的深呼吸引导，能有效缓解这种压抑感。
+              </p>
+</div>
+</div>
+</div>
+<div class="mt-12 flex flex-wrap gap-4">
+<div class="px-5 py-2 rounded-full border border-white/5 bg-white/5 flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-[10px] tracking-widest uppercase font-label">Soft Presence</span>
+</div>
+<div class="px-5 py-2 rounded-full border border-white/5 bg-white/5 flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] tracking-widest uppercase font-label">Deep Listen</span>
+</div>
+</div>
+</div>
+<!-- Action Column -->
+<div class="md:col-span-4 flex flex-col gap-6 h-full">
+<!-- Interaction Card -->
+<div class="glass-panel rounded-3xl p-8 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline text-2xl mb-6">即时互动</h3>
+<p class="text-on-surface-variant text-sm mb-10 leading-relaxed">跨越空间的触碰，让爱在数字维度延续。</p>
+</div>
+<div class="space-y-4">
+<!-- Call Button -->
+<button class="w-full group flex items-center justify-between p-5 rounded-2xl border border-white/10 hover:bg-[#7C5DFF]/5 transition-all duration-700">
+<span class="font-label text-sm tracking-widest uppercase">Voice Call</span>
+<div class="w-10 h-10 rounded-full flex items-center justify-center border border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.05)] group-hover:shadow-[0_0_20px_rgba(124,93,255,0.2)] group-hover:border-primary/40 transition-all">
+<span class="material-symbols-outlined text-sm">call</span>
+</div>
+</button>
+<!-- Hug Button -->
+<button class="w-full group flex items-center justify-between p-5 rounded-2xl border border-white/10 hover:bg-[#FFB38E]/5 transition-all duration-700">
+<span class="font-label text-sm tracking-widest uppercase">Send A Hug</span>
+<div class="w-10 h-10 rounded-full flex items-center justify-center border border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.05)] group-hover:shadow-[0_0_20px_rgba(255,179,142,0.2)] group-hover:border-secondary/40 transition-all">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</button>
+<!-- Movie Button -->
+<button class="w-full group flex items-center justify-between p-5 rounded-2xl border border-white/10 hover:bg-tertiary/5 transition-all duration-700">
+<span class="font-label text-sm tracking-widest uppercase">Movie Night</span>
+<div class="w-10 h-10 rounded-full flex items-center justify-center border border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.05)] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] group-hover:border-tertiary/40 transition-all">
+<span class="material-symbols-outlined text-sm">movie</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Atmospheric Card -->
+<div class="h-48 rounded-3xl overflow-hidden relative border border-white/5">
+<img alt="Soft morning light in a serene room" class="w-full h-full object-cover opacity-60" data-alt="Soft sunrise light filtering through sheer curtains into a minimalist dark room with golden dust motes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY4ylXAKWOcWHXqpIaJ_1yLMFSgsNQqPiJrszdDe5kXThI_D2tsIK0O-nVfSvqFSzn2qcih5nB40YimGXFZnW_AZZA4Hxi9rFaPMWm2ipNUDtk4yO8WwUJ_Xm4hDFkyvFUnX5J_dWHsH3BHSKwFHRAYkZ2RFzFuPa3NWSqq30jhzDzD_QkiL70TO3o19zDoooId8ahWGRzeb5jG3w0CicIIpAklCmYv5wFNo6p3DJ_Pxu3Zkr_vAudpkxQ8kz9manGzZVEd_rkt1bs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<span class="text-[10px] tracking-[0.4em] uppercase text-tertiary/80 font-bold">Atmosphere</span>
+<p class="text-sm font-light text-on-surface/80">晨曦氤氲</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional Editorial Section -->
+</main>
+<!-- Footer (Shared Component) -->
+</body></html>

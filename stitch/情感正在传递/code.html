@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#cabeff",
+                      "inverse-primary": "#603de2",
+                      "primary": "#cabeff",
+                      "on-surface": "#e4e1ed",
+                      "on-primary-fixed-variant": "#4717ca",
+                      "secondary": "#ffb692",
+                      "on-primary": "#31009a",
+                      "on-secondary": "#512308",
+                      "tertiary": "#e9c400",
+                      "error-container": "#93000a",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-fixed": "#1c0062",
+                      "on-primary-container": "#8b72ff",
+                      "on-tertiary-fixed": "#221b00",
+                      "outline": "#918f9a",
+                      "primary-container": "#210071",
+                      "on-background": "#e4e1ed",
+                      "background": "#13131b",
+                      "tertiary-fixed": "#ffe16d",
+                      "on-secondary-fixed-variant": "#6d391d",
+                      "secondary-fixed": "#ffdbcb",
+                      "surface-container-low": "#1b1b23",
+                      "surface-container-high": "#292932",
+                      "secondary-container": "#703b1f",
+                      "surface-container-highest": "#34343d",
+                      "on-surface-variant": "#c8c5d0",
+                      "on-tertiary": "#3a3000",
+                      "on-tertiary-container": "#4c3f00",
+                      "outline-variant": "#46464f",
+                      "on-tertiary-fixed-variant": "#544600",
+                      "surface-container-lowest": "#0d0d15",
+                      "tertiary-container": "#c9a900",
+                      "tertiary-fixed-dim": "#e9c400",
+                      "surface-bright": "#393842",
+                      "secondary-fixed-dim": "#ffb692",
+                      "error": "#ffb4ab",
+                      "primary-fixed": "#e6deff",
+                      "on-secondary-container": "#f1a783",
+                      "on-secondary-fixed": "#341100",
+                      "surface": "#13131b",
+                      "surface-dim": "#13131b",
+                      "inverse-surface": "#e4e1ed",
+                      "surface-tint": "#cabeff",
+                      "surface-container": "#1f1f27",
+                      "surface-variant": "#34343d",
+                      "inverse-on-surface": "#302f39",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Noto Serif"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48;
+        }
+        .breathing-blob {
+            filter: blur(80px);
+            opacity: 0.15;
+        }
+        .glass-panel {
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 min-h-screen overflow-hidden">
+<!-- Ethereal Background Canvas -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<!-- Day (Paris) Blob - Bright/Warm -->
+<div class="absolute -top-40 -left-40 w-[700px] h-[700px] rounded-full bg-secondary-container breathing-blob"></div>
+<!-- Night (Tokyo) Blob - Deep/Cool -->
+<div class="absolute -bottom-40 -right-40 w-[700px] h-[700px] rounded-full bg-primary-container breathing-blob"></div>
+<!-- Subtle Split Gradient -->
+<div class="absolute inset-0 bg-gradient-to-br from-secondary-container/10 via-transparent to-primary-container/15"></div>
+</div>
+<!-- Main Canvas -->
+<main class="relative z-10 w-full h-screen flex flex-col items-center justify-center px-6">
+<!-- Transfer Visualizer -->
+<div class="relative w-full max-w-3xl flex flex-col items-center">
+<!-- Connection Line and Nodes -->
+<div class="relative w-full h-80 flex items-center justify-between px-16 md:px-32">
+<!-- Paris Node (Day) -->
+<div class="relative group">
+<div class="w-24 h-24 rounded-full bg-secondary/15 flex items-center justify-center shadow-[0_0_60px_rgba(255,182,146,0.3)] border border-secondary/20 transition-transform duration-700 hover:scale-110 backdrop-blur-3xl">
+<span class="material-symbols-outlined text-secondary text-5xl" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+</div>
+<div class="absolute -bottom-14 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
+<p class="font-serif text-secondary text-xl italic tracking-wide">北京</p>
+<p class="text-[10px] font-label font-light text-secondary/60 tracking-wider mt-1">正在投递你的情感包裹</p>
+</div>
+</div>
+<!-- Connecting Line -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[55%] h-[1px] bg-gradient-to-r from-secondary/40 via-primary/30 to-primary/40 shadow-[0_0_15px_rgba(202,190,255,0.1)]">
+<!-- Progress Indicator (Moving along the line) -->
+<div class="absolute top-1/2 left-[68%] -translate-y-1/2 -translate-x-1/2 flex flex-col items-center">
+<!-- Percentage Bubble - Vertically positioned relative to center -->
+<div class="absolute bottom-full mb-3 px-3 py-1.5 rounded-full bg-surface-container-low/40 backdrop-blur-3xl border border-white/10 shadow-2xl flex items-center justify-center">
+<span class="text-[11px] font-label font-medium text-primary-fixed leading-none tracking-tighter">68%</span>
+</div>
+<!-- Central Dot - Precision Centered on the 1px line -->
+<div class="w-3 h-3 rounded-full bg-primary shadow-[0_0_20px_#cabeff] flex items-center justify-center">
+<div class="w-1 h-1 rounded-full bg-white animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Tokyo Node (Night) -->
+<div class="relative group">
+<div class="w-24 h-24 rounded-full bg-primary/15 flex items-center justify-center shadow-[0_0_60px_rgba(202,190,255,0.4)] border border-primary/20 transition-transform duration-700 hover:scale-110 backdrop-blur-3xl">
+<span class="material-symbols-outlined text-primary-fixed text-5xl" style="font-variation-settings: 'FILL' 1;">nights_stay</span>
+</div>
+<div class="absolute -bottom-14 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
+<p class="font-serif text-primary-fixed text-xl italic tracking-wide">巴黎</p>
+<p class="text-[10px] font-label font-light text-primary-fixed/60 tracking-wider mt-1">正在接受你的情感包裹</p>
+</div>
+</div>
+</div>
+<!-- Descriptive Text -->
+<div class="mt-28 text-center">
+<h1 class="font-headline italic text-4xl md:text-6xl text-primary-fixed tracking-tight opacity-90 mb-4">正在将你的私语传向TA...</h1>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<!-- Mobile Bottom Navigation Shell -->
+</body></html>

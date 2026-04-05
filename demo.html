@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch v2 - Liquid Emotion</title>
+    <!-- 先锋派字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Manrope:wght@200;400;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        manrope: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        'neon-purple': '#A855F7',
+                        'neon-green': '#22C55E',
+                        'neon-cyan': '#06B6D4',
+                        'neon-rose': '#F43F5E',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --accent: #A855F7;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        /* 极光背景容器 */
+        #canvas-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #050505 0%, #000 100%);
+        }
+
+        .aurora {
+            position: absolute;
+            width: 150vmax;
+            height: 150vmax;
+            top: -25vmax;
+            left: -25vmax;
+            background-image: 
+                radial-gradient(circle at 20% 30%, var(--accent) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, #06B6D4 0%, transparent 40%),
+                radial-gradient(circle at 50% 10%, #F43F5E 0%, transparent 30%);
+            filter: blur(120px);
+            opacity: 0.4;
+            animation: rotate 40s infinite linear;
+            transition: all 3s ease;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+
+        /* 先锋派文字排版 */
+        .hero-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        .liquid-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(60px) saturate(180%);
+            -webkit-backdrop-filter: blur(60px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-radius: 40px;
+        }
+
+        /* 色度偏移文字 */
+        .chromatic {
+            position: relative;
+            display: inline-block;
+        }
+        .chromatic::before, .chromatic::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        .chromatic::before { color: #f0f; transform: translate(-2px, 0); }
+        .chromatic::after { color: #0ff; transform: translate(2px, 0); }
+
+        /* 按钮动效：流光 */
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: 0.8s;
+        }
+        .shimmer-btn:hover::after {
+            left: 100%;
+        }
+
+        .view-transition {
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hidden-view {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        /* 模拟液态融合的进度条 */
+        .liquid-progress {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .liquid-progress-inner {
+            width: 0%;
+            height: 100%;
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent);
+            transition: width 3s ease;
+        }
+
+        /* 数字壁炉：更高级的呼吸效果 */
+        .hearth-core {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            filter: blur(20px);
+            animation: pulse-hearth 4s infinite ease-in-out;
+        }
+        @keyframes pulse-hearth {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.5); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center">
+
+    <div id="canvas-container">
+        <div id="aurora-bg" class="aurora"></div>
+    </div>
+
+    <!-- 极简导航 -->
+    <nav class="fixed top-12 left-0 w-full z-50 px-12 flex justify-between items-center mix-blend-difference">
+        <div class="hero-text text-2xl tracking-tighter">CATCH.</div>
+        <div class="flex gap-8 font-manrope text-[10px] uppercase tracking-[0.4em] opacity-40">
+            <span class="hover:opacity-100 transition-opacity cursor-pointer" onclick="switchView('drop')">01/Drop</span>
+            <span class="hover:opacity-100 transition-opacity cursor-pointer" onclick="switchView('recover')">02/Recover</span>
+            <span class="text-neon-cyan">Online</span>
+        </div>
+    </nav>
+
+    <main class="relative z-10 w-full max-w-6xl px-12">
+        
+        <!-- [VIEW 1] DROP: THE MONOLOGUE -->
+        <section id="view-drop" class="view-transition">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h1 class="hero-text text-8xl md:text-[10rem] mb-6 chromatic" data-text="LOST.">LOST.</h1>
+                    <p class="font-manrope text-sm opacity-40 max-w-xs leading-relaxed tracking-wider uppercase">
+                        Every midnight emotion deserves an echo. Your silence ends here.
+                    </p>
+                </div>
+                <div class="relative">
+                    <div class="liquid-card p-12 min-h-[400px] flex flex-col justify-between">
+                        <textarea 
+                            class="bg-transparent border-none text-3xl font-manrope font-extralight focus:outline-none placeholder:text-white/10 resize-none w-full h-[200px]"
+                            placeholder="Tell me the truth..."
+                        ></textarea>
+                        
+                        <div class="flex justify-between items-end">
+                            <div class="text-[10px] uppercase tracking-widest opacity-20">23:59 PM // LOCAL</div>
+                            <button onclick="triggerDrop()" class="shimmer-btn px-10 py-5 bg-white text-black font-syne font-bold text-xs tracking-widest rounded-full hover:scale-105 active:scale-95">
+                                TRANSMIT.
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [VIEW 2] BUFFERING: THE SYNC -->
+        <section id="view-buffering" class="view-transition hidden-view flex flex-col items-center">
+            <div class="relative mb-12">
+                <div class="hearth-core"></div>
+                <div class="hero-text text-4xl absolute inset-0 flex items-center justify-center italic stardust">Syncing...</div>
+            </div>
+            <div class="liquid-progress">
+                <div id="progress-bar" class="liquid-progress-inner"></div>
+            </div>
+            <p class="mt-6 font-manrope text-[10px] uppercase tracking-[0.5em] opacity-30">Bridging the distance // 9,240 KM</p>
+        </section>
+
+        <!-- [VIEW 3] RECOVER: THE ECHO -->
+        <section id="view-recover" class="view-transition hidden-view">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-4 mb-12 opacity-40">
+                    <span class="w-12 h-[1px] bg-white"></span>
+                    <span class="font-syne text-xs uppercase tracking-widest">The Echo Arrived</span>
+                </div>
+                
+                <h2 id="echo-title" class="hero-text text-6xl md:text-8xl mb-12 leading-none">
+                    "I am here, <br/><span class="text-neon-cyan">always.</span>"
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 行动卡片 1 -->
+                    <div class="liquid-card p-8 group hover:border-white/20 transition-all">
+                        <div class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center mb-6 group-hover:bg-white group-hover:text-black transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        </div>
+                        <div class="font-syne font-bold text-xs tracking-widest mb-2 uppercase">Call TA.</div>
+                        <p class="text-[10px] opacity-40 leading-relaxed">Break the silence with your voice.</p>
+                    </div>
+                    <!-- 行动卡片 2 -->
+                    <div class="liquid-card p-8 group hover:border-white/20 transition-all">
+                        <div class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center mb-6 group-hover:bg-white group-hover:text-black transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                        </div>
+                        <div class="font-syne font-bold text-xs tracking-widest mb-2 uppercase">Surprise.</div>
+                        <p class="text-[10px] opacity-40 leading-relaxed">Send a coffee to their office.</p>
+                    </div>
+                    <!-- 行动卡片 3 -->
+                    <div class="liquid-card p-8 group hover:border-white/20 transition-all">
+                        <div class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center mb-6 group-hover:bg-white group-hover:text-black transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <div class="font-syne font-bold text-xs tracking-widest mb-2 uppercase">Heartbeat.</div>
+                        <p class="text-[10px] opacity-40 leading-relaxed">Sync your pulse in real-time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部状态指示器 -->
+    <footer class="fixed bottom-12 left-0 w-full px-12 flex justify-between items-end font-manrope text-[10px] tracking-[0.2em] opacity-20 uppercase">
+        <div>Coordinates: 35.6762° N, 139.6503° E (Tokyo)</div>
+        <div class="text-right">AI Processing Model: Catch_v2_Luxe<br/>Ready for Transmission</div>
+    </footer>
+
+    <script>
+        const aurora = document.getElementById('aurora-bg');
+        
+        function switchView(viewName) {
+            const views = ['drop', 'buffering', 'recover'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (v === viewName) {
+                    el.classList.remove('hidden-view');
+                } else {
+                    el.classList.add('hidden-view');
+                }
+            });
+
+            // 背景主题切换
+            if (viewName === 'recover') {
+                document.documentElement.style.setProperty('--accent', '#F59E0B'); // 温暖金
+                aurora.style.backgroundImage = `
+                    radial-gradient(circle at 20% 30%, #F59E0B 0%, transparent 40%),
+                    radial-gradient(circle at 80% 70%, #F43F5E 0%, transparent 40%),
+                    radial-gradient(circle at 50% 10%, #EC4899 0%, transparent 30%)
+                `;
+            } else if (viewName === 'drop') {
+                document.documentElement.style.setProperty('--accent', '#A855F7'); // 极客紫
+                aurora.style.backgroundImage = `
+                    radial-gradient(circle at 20% 30%, #A855F7 0%, transparent 40%),
+                    radial-gradient(circle at 80% 70%, #06B6D4 0%, transparent 40%),
+                    radial-gradient(circle at 50% 10%, #F43F5E 0%, transparent 30%)
+                `;
+            }
+        }
+
+        function triggerDrop() {
+            // 切换到同步视图
+            switchView('buffering');
+            
+            const progress = document.getElementById('progress-bar');
+            progress.style.width = '100%';
+
+            setTimeout(() => {
+                switchView('recover');
+                // 还原进度条
+                setTimeout(() => progress.style.width = '0%', 1000);
+            }, 3500);
+        }
+
+        // 初始化
+        switchView('drop');
+    </script>
+</body>
+</html>

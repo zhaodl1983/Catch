@@ -1,0 +1,50 @@
+{
+  "tired": {
+    "instant_reply": "我已稳稳接住你的疲惫。他那边还在梦乡，如果他醒着肯定会想抱抱你。",
+    "emotion_color": "tired",
+    "care_guide": [
+      {
+        "type": "call",
+        "action": "打个电话",
+        "suggestion": "等他醒了第一句话说：辛苦啦，我的大功臣！"
+      },
+      {
+        "type": "action",
+        "action": "点份外卖",
+        "suggestion": "帮她点一份她最爱的热拿铁，加一份燕麦奶。"
+      }
+    ]
+  },
+  "happy": {
+    "instant_reply": "这份快乐我也收到了！我会把它存进星光里，等他醒来第一眼就能看见。",
+    "emotion_color": "happy",
+    "care_guide": [
+      {
+        "type": "text",
+        "action": "分享喜悦",
+        "suggestion": "回复她：你真棒！今晚我们视频庆祝一下？"
+      },
+      {
+        "type": "action",
+        "action": "买束花",
+        "suggestion": "给她订一束向日葵，庆祝这个属于她的高光时刻。"
+      }
+    ]
+  },
+  "sad": {
+    "instant_reply": "",
+    "emotion_color": "sad",
+    "care_guide": [
+      {
+        "type": "call",
+        "action": "视频通话",
+        "suggestion": "不需要说太多，只要静静地听她倾诉就好。"
+      },
+      {
+        "type": "text",
+        "action": "暖心留言",
+        "suggestion": "发一段语音告诉她：无论发生什么，我都在你身后。"
+      }
+    ]
+  }
+}

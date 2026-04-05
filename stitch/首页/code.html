@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;700&amp;family=Shippori+Mincho:wght@200;300&amp;family=Plus+Jakarta+Sans:wght@200;300;400;500;600&amp;family=Ma+Shan+Zheng&amp;family=ZCOOL+XiaoWei&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#ffb692",
+                    "secondary-fixed": "#ffdbcb",
+                    "on-primary-fixed": "#1c0062",
+                    "inverse-surface": "#e4e1ed",
+                    "on-tertiary": "#3c2f06",
+                    "surface-bright": "#393842",
+                    "outline": "#938ea1",
+                    "tertiary-container": "#bea975",
+                    "on-primary-fixed-variant": "#4717ca",
+                    "surface-container-high": "#292932",
+                    "primary": "#cabeff",
+                    "on-tertiary-container": "#4c3e14",
+                    "surface-container": "#1f1f27",
+                    "surface-container-highest": "#34343d",
+                    "surface-tint": "#cabeff",
+                    "surface-container-low": "#1b1b23",
+                    "outline-variant": "#484555",
+                    "background": "#13131b",
+                    "surface-dim": "#13131b",
+                    "on-primary-container": "#2a0088",
+                    "error": "#ffb4ab",
+                    "surface-container-lowest": "#0d0d15",
+                    "surface": "#13131b",
+                    "surface-variant": "#34343d",
+                    "on-secondary-fixed": "#341100",
+                    "on-surface-variant": "#c9c4d8",
+                    "on-secondary-fixed-variant": "#6d391d",
+                    "secondary-container": "#703b1f",
+                    "on-error": "#690005",
+                    "error-container": "#93000a",
+                    "on-error-container": "#ffdad6",
+                    "primary-container": "#937dff",
+                    "primary-fixed": "#e6deff",
+                    "on-surface": "#e4e1ed",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-tertiary-fixed-variant": "#54451b",
+                    "inverse-on-surface": "#302f39",
+                    "on-secondary-container": "#f1a783",
+                    "secondary": "#ffb692",
+                    "on-primary": "#31009a",
+                    "on-background": "#e4e1ed",
+                    "inverse-primary": "#603de2",
+                    "tertiary": "#dbc48e",
+                    "primary-fixed-dim": "#cabeff",
+                    "tertiary-fixed-dim": "#dbc48e",
+                    "on-secondary": "#512308",
+                    "tertiary-fixed": "#f8e0a8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Shippori Mincho", "Noto Serif SC", "serif"],
+                    "calligraphy": ["ZCOOL XiaoWei", "Ma Shan Zheng", "serif"],
+                    "body": ["Plus Jakarta Sans", "sans-serif"],
+                    "label": ["Plus Jakarta Sans", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #0d0d15;
+        color: #e4e1ed;
+        overflow-x: hidden;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .gaseous-blur {
+        background: radial-gradient(circle at center, rgba(124, 93, 255, 0.15) 0%, transparent 70%);
+      }
+      .stardust-glow {
+        text-shadow: 0 0 20px rgba(124, 93, 255, 0.15), 0 0 40px rgba(124, 93, 255, 0.05);
+      }
+      .text-ethereal-lavender {
+        background: linear-gradient(180deg, #F8F7FF 0%, #E6DEFF 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .nebula-glow {
+        background: radial-gradient(circle at 50% 50%, rgba(124, 93, 255, 0.45) 0%, rgba(20, 20, 60, 0.6) 40%, transparent 80%);
+        animation: nebula-pulse 12s ease-in-out infinite alternate;
+      }
+      @keyframes nebula-pulse {
+        from { opacity: 0.4; transform: scale(0.85); }
+        to { opacity: 0.8; transform: scale(1.15); }
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .logo-serif {
+        font-family: 'Noto Serif SC', serif;
+        font-weight: 200;
+        font-style: italic;
+      }
+      .line-height-relaxed {
+        line-height: 2.2;
+      }
+      .tracking-ethereal {
+        letter-spacing: 0.4em;
+      }
+      .tracking-breath {
+        letter-spacing: 0.25em;
+      }
+    
+      @keyframes input-glow-pulse {
+        0% { 
+          box-shadow: 0 0 40px rgba(124, 93, 255, 0.05), inset 0 0 20px rgba(124, 93, 255, 0.02); 
+          filter: drop-shadow(0 0 15px rgba(124, 93, 255, 0.1));
+        }
+        100% { 
+          box-shadow: 0 0 80px rgba(124, 93, 255, 0.15), inset 0 0 40px rgba(124, 93, 255, 0.05); 
+          filter: drop-shadow(0 0 30px rgba(124, 93, 255, 0.2));
+        }
+      }
+      .input-aura-glow {
+        animation: input-glow-pulse 6s ease-in-out infinite alternate;
+      }
+    </style>
+<style>
+  .timeline-tooltip {
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .group:hover .timeline-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+</style></head>
+<body class="font-body selection:bg-primary-container/30">
+<!-- Header / TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-12 py-8 bg-black/5 backdrop-blur-3xl">
+<div class="text-3xl tracking-[0.25em] text-[#e4e1ed] logo-serif uppercase" style="">Catch</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-[#7C5DFF] drop-shadow-[0_0_10px_rgba(124,93,255,0.4)] font-body font-medium tracking-widest uppercase text-xs" href="#" style="">连接</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-[#e4e1ed]/60 cursor-pointer hover:text-primary transition-colors" style="">star_rate</span>
+<span class="material-symbols-outlined text-[#e4e1ed]/60 cursor-pointer hover:text-primary transition-colors" style="">settings</span>
+<div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden">
+<img alt="User profile silhouette" class="" data-alt="minimalist silhouette of a person's profile against a soft purple and deep black atmospheric background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC01tolGOLBikVPq7zPP7rxY8rfu0PdlMsqsqWH5CES_exWp54njIFV6vDSFBSX5CxtCdLrMXmMJgjffZ_ItrpMQohmeqSwKPkVqvpeU3oMA59t7RAiRI9dSOrKjhLnJc4TXA9gpVCMuRoarunqOIJCR5G55ShRbou7jHI-1D0Exm1hjAYVopL6sz3dLWD6QSsgv4asnhZdzuleKTOXqzPokK3g1C4o_beIHpRBtIH3gFy48Bi8GBi06aEXgWLevoiFotg8koo0YFna" style=""/>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="relative min-h-screen pt-64 pb-48 px-6 md:px-24 flex flex-col items-center justify-center overflow-hidden">
+<!-- Background Atmosphere -->
+<div class="absolute top-1/4 -right-1/4 w-[1000px] h-[1000px] gaseous-blur opacity-30 pointer-events-none"></div>
+<div class="absolute bottom-1/4 -left-1/4 w-[800px] h-[800px] bg-[#FFB38E]/3 blur-[140px] pointer-events-none"></div>
+<!-- Hero Content -->
+<div class="relative z-10 text-center mb-32 space-y-20 max-w-6xl">
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-calligraphy font-extralight tracking-ethereal stardust-glow text-ethereal-lavender leading-tight md:leading-[1.35]" style="">宇宙很大<br/><span class="inline-block mt-4" style="">但这里只装得下</span><br/><span class="inline-block mt-4" style="">你们俩</span></h1>
+<p class="text-white/45 font-body font-light text-lg md:text-xl tracking-breath max-w-3xl mx-auto mt-20 line-height-relaxed opacity-50" style="">等清晨的阳光，和懂你的人一起温柔拆开。</p>
+</div>
+<!-- Main Input Area -->
+<section class="relative w-full max-w-4xl z-20 group mt-16">
+<!-- Nebula Glow Effect -->
+<div class="absolute -inset-40 nebula-glow blur-[140px] rounded-full pointer-events-none"></div>
+<div class="relative bg-white/[0.02] backdrop-blur-3xl rounded-[3.5rem] border border-white/[0.06] p-12 shadow-2xl overflow-hidden transition-all duration-1000 group-hover:border-white/[0.12]">
+<div class="flex flex-col gap-8">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-2xl font-headline font-extralight placeholder:text-white/10 text-on-surface min-h-[260px] resize-none" placeholder="现在的你，感觉怎么样..."></textarea>
+<div class="flex justify-between items-center border-t border-white/5 pt-8">
+<div class="flex gap-6">
+<button class="p-3 rounded-full hover:bg-white/5 transition-all text-white/30 hover:text-primary" style="">
+<span class="material-symbols-outlined text-xl" style="">mic</span>
+</button>
+<button class="p-3 rounded-full hover:bg-white/5 transition-all text-white/30 hover:text-primary" style="">
+<span class="material-symbols-outlined text-xl" style="">attach_file</span>
+</button>
+</div>
+<!-- Send Button -->
+<div class="relative group/send cursor-pointer">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-[#7C5DFF] blur-2xl opacity-40 group-hover/send:opacity-80 transition-opacity duration-700"></div>
+<button class="relative z-10 w-16 h-16 rounded-full border border-white/10 flex items-center justify-center bg-white/5 backdrop-blur-md text-on-surface hover:scale-110 transition-transform duration-500" style="">
+<span class="material-symbols-outlined text-2xl" style='font-variation-settings: "FILL" 1;'>send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Background Decoration -->
+<div class="fixed top-[15%] left-[10%] w-[2px] h-[2px] bg-[#D4AF37]/30 rounded-full blur-[1px]"></div>
+<div class="fixed top-[45%] right-[15%] w-[3px] h-[3px] bg-[#D4AF37]/20 rounded-full blur-[1px]"></div>
+<div class="fixed bottom-[20%] left-[20%] w-[2px] h-[2px] bg-[#D4AF37]/30 rounded-full blur-[1px]"></div>
+<div class="fixed top-[80%] right-[30%] w-[2px] h-[2px] bg-[#D4AF37]/40 rounded-full blur-[1px]"></div>
+<!-- Orbit Timeline -->
+<aside class="fixed right-0 top-0 h-screen w-24 flex flex-col items-center justify-center z-40 pointer-events-none">
+<div class="h-3/4 w-full flex flex-col items-center relative overflow-hidden pointer-events-auto" style="mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);">
+<div class="absolute right-6 top-0 bottom-0 w-px bg-white/5"></div>
+<div class="flex flex-col gap-14 py-32 items-end pr-10 w-full overflow-y-auto no-scrollbar scroll-smooth font-body"><!-- 10.24 - Happy -->
+<div class="flex items-center gap-3 group cursor-pointer relative">
+<div class="timeline-tooltip absolute right-full mr-6 px-4 py-2 bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-xl shadow-lg shadow-primary/10 whitespace-nowrap flex items-center gap-3">
+<span class="material-symbols-outlined text-yellow-400/80 text-lg">light_mode</span>
+<span class="text-xs font-light tracking-wider text-white/80">10.24 - 今天心情很阳光</span>
+</div>
+<span class="text-[10px] font-medium text-white tracking-[0.2em] stardust-glow">10.24</span>
+<div class="relative flex items-center justify-center">
+<div class="absolute w-4 h-4 bg-primary/20 rounded-full animate-ping"></div>
+<div class="w-2 h-2 bg-white rounded-full shadow-[0_0_10px_rgba(255,255,255,1)]"></div>
+</div>
+</div>
+<!-- 10.23 - Normal -->
+<div class="flex items-center gap-3 group cursor-pointer relative">
+<div class="timeline-tooltip absolute right-full mr-6 px-4 py-2 bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-xl shadow-lg shadow-primary/10 whitespace-nowrap flex items-center gap-3">
+<span class="material-symbols-outlined text-primary/80 text-lg">auto_awesome</span>
+<span class="text-xs font-light tracking-wider text-white/60">10.23 - 平静如水的午后</span>
+</div>
+<span class="text-[9px] text-white/20 tracking-[0.2em] group-hover:text-white/50 transition-colors uppercase">10.23</span>
+<div class="w-1 h-1 bg-white/10 rounded-full group-hover:bg-white/30 transition-colors"></div>
+</div>
+<!-- 10.22 - Sad -->
+<div class="flex items-center gap-3 group cursor-pointer relative">
+<div class="timeline-tooltip absolute right-full mr-6 px-4 py-2 bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-xl shadow-lg shadow-primary/10 whitespace-nowrap flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-400/80 text-lg">cloud</span>
+<span class="text-xs font-light tracking-wider text-white/60">10.22 - 窗外在下小雨</span>
+</div>
+<span class="text-[9px] text-white/20 tracking-[0.2em] group-hover:text-white/50 transition-colors uppercase">10.22</span>
+<div class="w-1 h-1 bg-white/10 rounded-full group-hover:bg-white/30 transition-colors"></div>
+</div>
+<!-- 10.21 - Angry -->
+<div class="flex items-center gap-3 group cursor-pointer relative">
+<div class="timeline-tooltip absolute right-full mr-6 px-4 py-2 bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-xl shadow-lg shadow-primary/10 whitespace-nowrap flex items-center gap-3">
+<span class="material-symbols-outlined text-orange-500/80 text-lg">bolt</span>
+<span class="text-xs font-light tracking-wider text-white/60">10.21 - 突然的一场风暴</span>
+</div>
+<span class="text-[9px] text-white/20 tracking-[0.2em] group-hover:text-white/50 transition-colors uppercase">10.21</span>
+<div class="w-1 h-1 bg-white/10 rounded-full group-hover:bg-white/30 transition-colors"></div>
+</div>
+<!-- 10.20 - Normal -->
+<div class="flex items-center gap-3 group cursor-pointer relative">
+<div class="timeline-tooltip absolute right-full mr-6 px-4 py-2 bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-xl shadow-lg shadow-primary/10 whitespace-nowrap flex items-center gap-3">
+<span class="material-symbols-outlined text-primary/80 text-lg">auto_awesome</span>
+<span class="text-xs font-light tracking-wider text-white/60">10.20 - 开启捕获之旅</span>
+</div>
+<span class="text-[9px] text-white/20 tracking-[0.2em] group-hover:text-white/50 transition-colors uppercase">10.20</span>
+<div class="w-1 h-1 bg-white/10 rounded-full group-hover:bg-white/30 transition-colors"></div>
+</div></div>
+</div>
+</aside>
+</body></html>

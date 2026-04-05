@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Catch - Fragments of Memory</title>
+    <style>
+        /* 
+         * [MEMORY SHARDS STYLING] 
+         * 极深背景，极致留白，纯粹的几何美学
+         */
+        :root {
+            --bg-color: #0d0d15; /* 严格同步首页背景 */
+            --lavender: #cabeff;
+            --peach: #ffb692;
+            --mint: #a8e6cf;
+            --gold: #f8e0a8;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            overflow: hidden;
+            cursor: crosshair; /* 更有仪式感的十字光标 */
+        }
+
+        canvas {
+            display: block;
+            background-color: var(--bg-color);
+        }
+
+        /* 隐藏的渐变定义，用于JS调用 */
+        #palette { display: none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="memory-canvas"></canvas>
+
+    <script>
+        /**
+         * [MEMORY FRAGMENTS ENGINE]
+         * 几何碎片粒子引擎：寓意记忆的破碎与重组
+         */
+        const canvas = document.getElementById('memory-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let shards = [];
+        const mouse = { x: -1000, y: -1000, active: false };
+        
+        // 记忆色彩矩阵
+        const colors = [
+            'rgba(202, 190, 255, ', // Lavender
+            'rgba(255, 182, 146, ', // Peach
+            'rgba(168, 230, 207, ', // Mint
+            'rgba(248, 224, 168, ', // Gold
+            'rgba(255, 255, 255, '  // Pure Light
+        ];
+
+        function init() {
+            resize();
+            createShards();
+            animate();
+        }
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            // 如果是在高分屏，处理缩放以保持清晰度
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+        }
+
+        window.addEventListener('resize', resize);
+
+        class Shard {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 8 + 3;
+                this.baseSize = this.size;
+                
+                // 3D 旋转参数
+                this.angleX = Math.random() * Math.PI * 2;
+                this.angleY = Math.random() * Math.PI * 2;
+                this.rotateX = (Math.random() - 0.5) * 0.04;
+                this.rotateY = (Math.random() - 0.5) * 0.04;
+                
+                // 飘动速度
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                
+                // 形状：3-5边形
+                this.sides = Math.floor(Math.random() * 3) + 3;
+                this.points = [];
+                for (let i = 0; i < this.sides; i++) {
+                    const angle = (i / this.sides) * Math.PI * 2;
+                    // 加入一点随机性，让形状更像破碎的碎片
+                    const radius = 0.5 + Math.random() * 0.5;
+                    this.points.push({
+                        x: Math.cos(angle) * radius,
+                        y: Math.sin(angle) * radius
+                    });
+                }
+
+                this.colorBase = colors[Math.floor(Math.random() * colors.length)];
+                this.alpha = Math.random() * 0.3 + 0.15;
+                this.brightness = 0;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                this.angleX += this.rotateX;
+                this.angleY += this.rotateY;
+
+                // 交互逻辑：唤醒记忆
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distSq = dx * dx + dy * dy;
+                const influenceArea = 180 * 180;
+                
+                if (distSq < influenceArea) {
+                    const dist = Math.sqrt(distSq);
+                    const force = (180 - dist) / 180;
+                    this.brightness = force * 0.9;
+                    // 触碰时产生微妙的吸引和聚拢感
+                    this.x += dx * 0.03 * force;
+                    this.y += dy * 0.03 * force;
+                    // 加速旋转
+                    this.angleX += this.rotateX * 4;
+                    this.angleY += this.rotateY * 4;
+                } else {
+                    this.brightness *= 0.92;
+                }
+
+                // 边界循环
+                if (this.x < -30) this.x = width + 30;
+                if (this.x > width + 30) this.x = -30;
+                if (this.y < -30) this.y = height + 30;
+                if (this.y > height + 30) this.y = -30;
+            }
+
+            draw() {
+                // 模拟 3D 翻转的投影坐标
+                const scaleX = Math.cos(this.angleX);
+                const scaleY = Math.sin(this.angleY);
+                
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.scale(scaleX, scaleY);
+                
+                ctx.beginPath();
+                this.points.forEach((p, i) => {
+                    if (i === 0) ctx.moveTo(p.x * this.size, p.y * this.size);
+                    else ctx.lineTo(p.x * this.size, p.y * this.size);
+                });
+                ctx.closePath();
+
+                const finalAlpha = Math.min(1, this.alpha + this.brightness);
+                ctx.fillStyle = this.colorBase + finalAlpha + ')';
+                
+                // 棱镜闪烁感
+                if (this.brightness > 0.1) {
+                    ctx.shadowBlur = 15 * this.brightness;
+                    ctx.shadowColor = 'white';
+                }
+                
+                ctx.fill();
+
+                // 晶体边缘的高光（当翻转到特定角度时）
+                if (Math.abs(scaleX) < 0.1 || Math.abs(scaleY) < 0.1) {
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${finalAlpha * 1.5})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function createShards() {
+            const count = Math.floor((width * height) / 5000);
+            for (let i = 0; i < count; i++) {
+                shards.push(new Shard());
+            }
+        }
+
+        function animate() {
+            // 清理画布
+            ctx.fillStyle = '#0d0d15'; 
+            ctx.fillRect(0, 0, width, height);
+
+            shards.forEach(s => {
+                s.update();
+                s.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Catch - Emotional Package</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;400;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#c8c5d0",
+                        "on-tertiary-fixed-variant": "#544600",
+                        "on-secondary-fixed": "#341100",
+                        "surface-dim": "#13131b",
+                        "surface": "#13131b",
+                        "on-tertiary-container": "#4c3f00",
+                        "primary": "#cabeff",
+                        "primary-container": "#210071",
+                        "tertiary": "#e9c400",
+                        "on-primary-container": "#8b72ff",
+                        "secondary-fixed": "#ffdbcb",
+                        "primary-fixed": "#e6deff",
+                        "tertiary-fixed-dim": "#e9c400",
+                        "secondary": "#ffb692",
+                        "surface-container-high": "#292932",
+                        "tertiary-fixed": "#ffe16d",
+                        "surface-container": "#1f1f27",
+                        "on-secondary": "#512308",
+                        "outline": "#918f9a",
+                        "on-secondary-container": "#f1a783",
+                        "primary-fixed-dim": "#cabeff",
+                        "on-primary-fixed-variant": "#4717ca",
+                        "secondary-container": "#703b1f",
+                        "surface-tint": "#cabeff",
+                        "on-secondary-fixed-variant": "#6d391d",
+                        "outline-variant": "#46464f",
+                        "surface-container-highest": "#34343d",
+                        "on-tertiary-fixed": "#221b00",
+                        "surface-container-low": "#1b1b23",
+                        "on-tertiary": "#3a3000",
+                        "on-primary": "#31009a",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e4e1ed",
+                        "on-background": "#e4e1ed",
+                        "secondary-fixed-dim": "#ffb692",
+                        "error-container": "#93000a",
+                        "surface-variant": "#34343d",
+                        "on-surface": "#e4e1ed",
+                        "background": "#13131b",
+                        "surface-bright": "#393842",
+                        "surface-container-lowest": "#0d0d15",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#603de2",
+                        "inverse-on-surface": "#302f39",
+                        "tertiary-container": "#c9a900",
+                        "on-primary-fixed": "#1c0062",
+                        "on-error-container": "#ffdad6"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "serif": ["Noto Serif SC", "serif"],
+                        "sans": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #13131b; overflow: hidden; }
+        .glass-heart {
+            background: linear-gradient(135deg, rgba(202, 190, 255, 0.15) 0%, rgba(255, 182, 146, 0.1) 100%);
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') center/contain no-repeat;
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') center/contain no-repeat;
+        }
+        .breathing-blob {
+            filter: blur(80px);
+            opacity: 0.15;
+        }
+        .stardust {
+            background-image: radial-gradient(circle, white 1px, transparent 1px);
+            background-size: 100px 100px;
+        }
+    </style>
+</head>
+<body class="font-sans text-on-surface antialiased min-h-screen flex flex-col">
+<!-- Atmospheric Background Layers -->
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-primary breathing-blob"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] rounded-full bg-secondary breathing-blob"></div>
+<div class="absolute top-[20%] right-[10%] w-[40%] h-[40%] rounded-full bg-tertiary/20 breathing-blob"></div>
+<div class="absolute inset-0 stardust opacity-20"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest via-transparent to-surface-dim opacity-80"></div>
+</div>
+<!-- TopNavBar (Shared Component Identity) -->
+<header class="fixed top-0 w-full bg-slate-950/40 backdrop-blur-3xl z-50 flex justify-between items-center px-8 py-6 w-full shadow-primary/10 blur-3xl">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-serif italic text-indigo-100 drop-shadow-[0_0_10px_rgba(202,190,255,0.5)]">Catch</span>
+<nav class="hidden md:flex gap-8">
+<a class="text-indigo-100 font-bold font-serif italic tracking-tight hover:bg-white/5 transition-all duration-700 px-3 py-1 rounded-lg" href="#">恢复</a>
+<a class="text-indigo-300/60 font-serif italic tracking-tight hover:bg-white/5 transition-all duration-700 px-3 py-1 rounded-lg" href="#">洞察</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-indigo-200 dark:text-indigo-100 hover:bg-white/5 p-2 rounded-full transition-all duration-700">settings</button>
+<button class="material-symbols-outlined text-indigo-200 dark:text-indigo-100 hover:bg-white/5 p-2 rounded-full transition-all duration-700">auto_awesome</button>
+<div class="h-8 w-8 rounded-full overflow-hidden ring-1 ring-primary/30">
+<img alt="User profile sanctuary" class="w-full h-full object-cover" data-alt="close-up portrait of a serene person with soft lighting and ethereal glowing skin against a dark mystical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB85kg7Eud5lZHm0iD6gmfC_C4f-K63GHF5rh_4V4D3lfkw0osuymfBhzUJyL6rxctaDDGBvGS7UqxgDYZqd8plawmE6A18v1ezYhiPcRL_qprdOdObXyLemooIVfozmp0OA9TeciY28XGauJCvj6c3Xb9SMkdrBUfWMXZ-x_5GQwRxTGnEdyUwnYadV6LV_wAhnSlHvkgTxZ7ClmNxP2mIHFNnAhAFYzuxB5w1dLGQN-8Nrf9j_mfSHKDvXjzB2-8S3JvIt__wklT-"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex-grow flex flex-col items-center justify-center px-6 pt-24">
+<!-- Central Ethereal Element -->
+<div class="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center mb-12">
+<!-- Glow layers -->
+<div class="absolute inset-0 bg-primary/20 blur-[100px] rounded-full"></div>
+<div class="absolute inset-4 bg-tertiary/10 blur-[60px] rounded-full"></div>
+<!-- The Glass Heart Package -->
+<div class="relative w-64 h-64 md:w-80 md:h-80 glass-heart backdrop-blur-2xl border border-white/10 shadow-[0_0_50px_rgba(202,190,255,0.3)] flex items-center justify-center group cursor-pointer transition-all duration-1000">
+<div class="absolute inset-0 opacity-40 bg-gradient-to-tr from-primary/30 via-transparent to-secondary/30"></div>
+<!-- Inner Light -->
+<div class="material-symbols-outlined text-7xl md:text-8xl text-white/80 drop-shadow-[0_0_20px_rgba(255,255,255,0.6)]" style="font-variation-settings: 'FILL' 1;">
+                    mark_email_unread
+                </div>
+</div>
+</div>
+<!-- Typography Cluster -->
+<div class="text-center space-y-6 max-w-2xl">
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-serif italic text-primary-fixed tracking-[0.1em] leading-tight drop-shadow-sm">
+                你有一封来自TA的情感包裹
+            </h1>
+<p class="text-lg md:text-xl font-light text-on-surface-variant/80 tracking-widest px-4 leading-relaxed">
+                静静漂流了整个夜晚，正等待着被你温柔拆开。
+            </p>
+</div>
+<!-- Action Button -->
+<div class="mt-16">
+<button class="group relative px-12 py-4 rounded-full border border-tertiary-fixed/30 bg-white/5 backdrop-blur-xl transition-all duration-700 hover:bg-tertiary-fixed/10 hover:border-tertiary-fixed/60 shadow-[0_0_30px_rgba(233,196,0,0.1)] hover:shadow-[0_0_40px_rgba(233,196,0,0.2)]">
+<span class="relative z-10 text-tertiary-fixed font-light tracking-[0.4em] text-lg">点击拆开</span>
+<div class="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-tertiary-fixed/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+</button>
+</div>
+</main>
+<!-- Bottom Decorative Accents -->
+<div class="fixed bottom-12 left-1/2 -translate-x-1/2 w-full max-w-screen-xl px-12 flex justify-between items-end pointer-events-none opacity-40">
+<div class="text-xs font-serif italic tracking-[0.2em] text-indigo-300/40">EST. 2024</div>
+<div class="flex gap-4">
+<div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-outline-variant/30"></div>
+<div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-outline-variant/30"></div>
+</div>
+<div class="text-xs font-serif italic tracking-[0.2em] text-indigo-300/40">SOUL SANCTUARY</div>
+</div>
+<!-- Background Image Asset (Hidden, for Atmosphere Reference) -->
+<img alt="Ethereal sunrise landscape" class="hidden" data-alt="abstract dreamlike landscape with soft peach and golden clouds merging into a deep navy sky with starlight sparkles and soft bokeh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOw2zms_id_tAd2gyXtvP5rQaBcD5jjKpMAUGQB5wilIIN5akad_72Iw6a5IuTZZ0cEeKPl8_ZEX_NwPAdFcWBlrRR_5aXNl2YcZFMlfNA6W5Lcst1GGm6wex5qd7JqnMXn9EPQgKG34JsiXbfVyIQl24_PSx0rcSV8P2k36GD7is-AvyCYBdpvcbP2x55QCHYNAAVVEW_qHTl0M_b1pmCN0O_J9LtkeFI4V6_5QvsDsZAZagTBfFxpe0MHtg2pW1ofjSsUtsiv5th"/>
+</body></html>

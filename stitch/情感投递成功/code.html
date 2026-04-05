@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#544600",
+                    "on-surface": "#e4e1ed",
+                    "inverse-on-surface": "#302f39",
+                    "secondary-fixed": "#ffdbcb",
+                    "on-secondary-container": "#f1a783",
+                    "tertiary-fixed-dim": "#e9c400",
+                    "surface-container-highest": "#34343d",
+                    "tertiary": "#e9c400",
+                    "surface": "#13131b",
+                    "inverse-primary": "#603de2",
+                    "surface-bright": "#393842",
+                    "on-secondary-fixed": "#341100",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffe16d",
+                    "on-tertiary": "#3a3000",
+                    "secondary-fixed-dim": "#ffb692",
+                    "on-primary-container": "#8b72ff",
+                    "surface-container": "#1f1f27",
+                    "surface-container-high": "#292932",
+                    "surface-dim": "#13131b",
+                    "inverse-surface": "#e4e1ed",
+                    "outline": "#918f9a",
+                    "primary-fixed-dim": "#cabeff",
+                    "outline-variant": "#46464f",
+                    "surface-container-low": "#1b1b23",
+                    "on-tertiary-container": "#4c3f00",
+                    "on-secondary-fixed-variant": "#6d391d",
+                    "primary-fixed": "#e6deff",
+                    "surface-tint": "#cabeff",
+                    "secondary-container": "#703b1f",
+                    "on-error": "#690005",
+                    "on-secondary": "#512308",
+                    "surface-container-lowest": "#0d0d15",
+                    "on-tertiary-fixed": "#221b00",
+                    "on-background": "#e4e1ed",
+                    "error-container": "#93000a",
+                    "on-surface-variant": "#c8c5d0",
+                    "on-primary-fixed": "#1c0062",
+                    "surface-variant": "#34343d",
+                    "on-primary-fixed-variant": "#4717ca",
+                    "secondary": "#ffb692",
+                    "tertiary-container": "#c9a900",
+                    "background": "#13131b",
+                    "error": "#ffb4ab",
+                    "primary": "#cabeff",
+                    "primary-container": "#210071",
+                    "on-primary": "#31009a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Noto Serif SC", "serif"],
+                    "body": ["Plus Jakarta Sans", "sans-serif"],
+                    "label": ["Plus Jakarta Sans", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0d0d15;
+            color: #e4e1ed;
+            overflow: hidden;
+        }
+        .breathing-blob {
+            filter: blur(80px);
+            opacity: 0.25;
+        }
+        .glass-card {
+            background: rgba(19, 19, 27, 0.4);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/30">
+<!-- Background Sanctuary Layers -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<div class="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] bg-primary/20 rounded-full breathing-blob"></div>
+<div class="absolute bottom-[-10%] right-[-5%] w-[500px] h-[500px] bg-secondary/15 rounded-full breathing-blob"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full">
+<img class="w-full h-full object-cover opacity-20 mix-blend-screen" data-alt="Cinematic night view of Tokyo cityscape with glittering city lights, soft purple bokeh, and ethereal atmospheric mist under a starry sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDHCV9Ml2VJS2W2Lbpu9XgnP2c85bP4XdD1HDmLrD_Vsr7QxLM8xxsk3UMcky-jrR58YUcHewgtTlXM-jSHZyGW4_xQzdVsETtMoNPNHm-lZ2bwEhkG4zen1YKfy47m8IsUmJihy5fwiz7BqZvhdjaaqcRyUzMbI_9Vguqd9TKeOvKlgTncOncMDMtNufXrs6FXnUDcxWInT--fiRqZhQVOzAhvdh_BDR_TaKw9HNy_ViN4mQOzAYklG4dPWjo4w8EsVj-EjVeLSb-"/>
+</div>
+</div>
+<!-- Header / Brand Anchor (Suppressed Shell as per Transactional Rule) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 py-10">
+<div class="text-2xl font-serif italic text-primary tracking-tighter opacity-80">Catch</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary/60 scale-90">location_on</span>
+<span class="text-xs uppercase tracking-[0.2em] text-primary/40 font-semibold">Tokyo Node</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6">
+<!-- Centerpiece: The Ethereal Package -->
+<div class="relative mb-16">
+<!-- Glow layers -->
+<div class="absolute inset-0 bg-primary/30 blur-[100px] rounded-full"></div>
+<div class="absolute inset-0 bg-secondary/20 blur-[60px] rounded-full animate-pulse"></div>
+<!-- Glass Object -->
+<div class="relative w-48 h-48 md:w-64 md:h-64 glass-card rounded-[3rem] flex items-center justify-center border border-white/5 shadow-2xl">
+<div class="relative">
+<span class="material-symbols-outlined text-8xl md:text-9xl text-primary drop-shadow-[0_0_20px_rgba(202,190,255,0.8)]" style="font-variation-settings: 'FILL' 1;">
+                        favorite
+                    </span>
+<!-- Sparkles -->
+<span class="material-symbols-outlined absolute -top-4 -right-4 text-secondary text-3xl animate-bounce">auto_awesome</span>
+</div>
+</div>
+</div>
+<!-- Success Typography -->
+<div class="text-center space-y-6 max-w-2xl">
+<h1 class="font-headline text-3xl md:text-5xl font-extralight tracking-[0.15em] text-on-surface leading-tight">你的情感包裹已成功投递</h1>
+<p class="font-body text-primary/60 text-base md:text-lg tracking-widest font-light">
+                跨越时空的共鸣，已稳稳落入TA的心房。
+            </p>
+</div>
+<!-- Call to Action -->
+<div class="mt-20">
+<button class="group relative px-10 py-4 glass-card rounded-full overflow-hidden transition-all duration-700 hover:shadow-[0_0_40px_rgba(202,190,255,0.15)] active:scale-95">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative flex items-center gap-3">
+<span class="text-primary-fixed-dim font-light tracking-[0.3em] text-sm uppercase">回到星轨</span>
+<span class="material-symbols-outlined text-primary/60 text-sm transition-transform duration-500 group-hover:translate-x-1">arrow_forward</span>
+</div>
+</button>
+</div>
+</main>
+<!-- Subtle Footer Ornament -->
+<footer class="fixed bottom-12 w-full flex flex-col items-center gap-2 z-10 pointer-events-none">
+<div class="w-[1px] h-12 bg-gradient-to-b from-transparent via-primary/20 to-transparent"></div>
+<div class="text-[10px] tracking-[0.5em] text-primary/20 uppercase">Interstellar Connection Verified</div>
+</footer>
+<!-- Glassmorphism Reflection Overlay -->
+<div class="fixed inset-0 pointer-events-none z-20">
+<div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-transparent"></div>
+</div>
+</body></html>
