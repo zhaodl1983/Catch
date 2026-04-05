@@ -12,62 +12,84 @@ interface PackingViewProps {
 
 const tunnelScaleY = [0.82, 1.1, 0.9, 1.2, 0.78];
 
+const AI_PROCESS_STEPS = [
+  "正在连接 AI 情感大模型...",
+  "正在解析情感包裹，提取核心脆弱点...",
+  "正在生成宇航的赛博分身回应...",
+  "包裹加密完成，即将通过隧道发送"
+];
+
 export function PackingView({ onComplete }: PackingViewProps) {
   const { emotionContent, setAIPayload } = useAppStore();
-  const [isGenerating, setIsGenerating] = useState(true);
+  const [stepIndex, setStepIndex] = useState(0);
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    let isCancelled = false;
 
-    async function generateReply() {
-      try {
-        setIsGenerating(true);
+    async function processPacking() {
+      // Step 0: 连接大模型
+      setStepIndex(0);
+      
+      const apiPromise = generateCyberBoyfriendReply(emotionContent)
+        .then(reply => ({ success: true, data: reply }))
+        .catch(err => {
+          console.error("生成赛博分身回复失败:", err);
+          return { success: false, data: getDefaultCyberBoyfriendReply(emotionContent) };
+        });
 
-        // 调用 AI 生成宇航的赛博分身回复
-        const reply = await generateCyberBoyfriendReply(emotionContent);
+      // 强制第一步显示 1200ms
+      await new Promise(r => setTimeout(r, 1200));
+      if (isCancelled) return;
 
-        // 转换为 AIPayload 格式
-        const payload: AIPayload = {
-          instant_reply: reply.instant_reply,
-          emotion_color: reply.emotion === "angry" ? "tired" : reply.emotion === "happy" ? "happy" : reply.emotion === "sad" ? "sad" : "purple",
-          care_guide: reply.care_guide.map(guide => ({
-            type: guide.type === "hug" ? "action" : guide.type,
-            action: guide.type === "hug" ? "给个拥抱" : guide.type === "call" ? "打个电话" : guide.type === "text" ? "发条消息" : "行动起来",
-            suggestion: guide.suggestion,
-          })),
-        };
+      // Step 1: 解析脆弱点
+      setStepIndex(1);
+      // 强制第二步显示 1400ms
+      await new Promise(r => setTimeout(r, 1400));
+      if (isCancelled) return;
 
-        setAIPayload(payload);
-
-        // 延迟 2 秒后完成
-        timeout = setTimeout(onComplete, 2000);
-      } catch (error) {
-        console.error("生成赛博分身回复失败:", error);
-
-        // 使用默认回复作为回退
-        const defaultReply = getDefaultCyberBoyfriendReply(emotionContent);
-        const payload: AIPayload = {
-          instant_reply: defaultReply.instant_reply,
-          emotion_color: defaultReply.emotion === "angry" ? "tired" : defaultReply.emotion === "happy" ? "happy" : defaultReply.emotion === "sad" ? "sad" : "purple",
-          care_guide: defaultReply.care_guide.map(guide => ({
-            type: guide.type === "hug" ? "action" : guide.type,
-            action: guide.type === "hug" ? "给个拥抱" : guide.type === "call" ? "打个电话" : guide.type === "text" ? "发条消息" : "行动起来",
-            suggestion: guide.suggestion,
-          })),
-        };
-
-        setAIPayload(payload);
-
-        timeout = setTimeout(onComplete, 1500);
-      } finally {
-        setIsGenerating(false);
+      // Step 2: 生成宇航的赛博分身回应
+      setStepIndex(2);
+      
+      const startTime = Date.now();
+      const result = await apiPromise;
+      const elapsedTime = Date.now() - startTime;
+      
+      // 强制第三步（生成结果）哪怕 API 回调特别快，也要优雅等待凑足 1600ms 视觉过渡时间
+      if (elapsedTime < 1600) {
+        await new Promise(r => setTimeout(r, 1600 - elapsedTime));
       }
+      if (isCancelled) return;
+
+      const reply = result.data;
+      const payload: AIPayload = {
+        instant_reply: reply.instant_reply,
+        emotion_color: reply.emotion === "angry" ? "tired" : reply.emotion === "happy" ? "happy" : reply.emotion === "sad" ? "sad" : "purple",
+        care_guide: reply.care_guide.map(guide => ({
+          type: guide.type === "hug" ? "action" : guide.type,
+          action: guide.type === "hug" ? "给个拥抱" : guide.type === "call" ? "打个电话" : guide.type === "text" ? "发条消息" : "行动起来",
+          suggestion: guide.suggestion,
+        })),
+      };
+
+      setAIPayload(payload);
+
+      // Step 3: 加密完成即将发送
+      setStepIndex(3);
+      await new Promise(r => setTimeout(r, 1200));
+      if (isCancelled) return;
+
+      // 显示最后一步的“完成打勾”，滞空一瞬间后跳转
+      setStepIndex(4);
+      await new Promise(r => setTimeout(r, 600));
+      if (isCancelled) return;
+
+      onComplete();
     }
 
-    generateReply();
+    processPacking();
 
     return () => {
-      if (timeout) clearTimeout(timeout);
+      isCancelled = true;
     };
   }, [emotionContent, onComplete, setAIPayload]);
 
@@ -77,7 +99,7 @@ export function PackingView({ onComplete }: PackingViewProps) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8 }}
-      className="fixed inset-0 z-50 bg-surface-container-lowest overflow-hidden"
+      className="fixed inset-0 z-50 bg-surface-container-lowest overflow-hidden flex flex-col items-center"
     >
       <div className="fixed inset-0 z-0 pointer-events-none">
         <motion.div
@@ -103,7 +125,7 @@ export function PackingView({ onComplete }: PackingViewProps) {
         </div>
       </header>
 
-      <main className="relative flex flex-col items-center justify-center h-full z-10 px-4 py-28 md:py-32 overflow-y-auto no-scrollbar" style={{ perspective: "1200px" }}>
+      <main className="relative flex flex-col items-center justify-center h-full z-10 px-4 pt-16 pb-28 md:pb-32 overflow-y-auto no-scrollbar w-full max-w-4xl" style={{ perspective: "1200px" }}>
         <div className="absolute inset-0 overflow-hidden pointer-events-none flex justify-center items-center">
           <div className="absolute inset-0 opacity-40">
             <motion.div className="absolute top-1/4 left-1/3 w-1 h-1 bg-primary rounded-full blur-[1px]" animate={{ y: [0, -20, 0], opacity: [0.4, 1, 0.4] }} transition={{ duration: 3, repeat: Infinity }} />
@@ -128,17 +150,17 @@ export function PackingView({ onComplete }: PackingViewProps) {
           </div>
         </div>
 
-        <motion.div className="relative group" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.div className="relative group mt-[-8vh]" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}>
           <motion.div className="absolute inset-[-40px] border border-primary/5 rounded-full blur-xl" animate={{ scale: [1.1, 1.25, 1.1], opacity: [0.5, 0.8, 0.5] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
 
-          <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-[2.2rem] md:rounded-[3.2rem] backdrop-blur-3xl flex items-center justify-center border border-white/5 overflow-hidden" style={{ background: "radial-gradient(circle at 30% 30%, rgba(202, 190, 255, 0.2), rgba(255, 182, 146, 0.05))", boxShadow: "0 0 80px -10px rgba(202, 190, 255, 0.3)" }}>
+          <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-[2.2rem] md:rounded-[3.2rem] backdrop-blur-3xl flex items-center justify-center border border-white/5 overflow-hidden" style={{ background: "radial-gradient(circle at 30% 30%, rgba(202, 190, 255, 0.2), rgba(255, 182, 146, 0.05))", boxShadow: "0 0 80px -10px rgba(202, 190, 255, 0.3)" }}>
             <div className="absolute inset-0">
               <motion.div className="absolute top-12 left-12 w-16 h-16 bg-primary/20 rounded-full blur-2xl" animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }} transition={{ duration: 5, repeat: Infinity }} />
               <motion.div className="absolute bottom-12 right-12 w-20 h-20 bg-secondary/20 rounded-full blur-2xl" animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.35, 0.2] }} transition={{ duration: 6, repeat: Infinity, delay: 1 }} />
             </div>
 
             <div className="relative z-10 flex flex-col items-center gap-5">
-              <motion.span className="material-symbols-outlined text-7xl md:text-9xl text-primary opacity-80" style={{ fontVariationSettings: "'FILL' 1" }} animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
+              <motion.span className="material-symbols-outlined text-6xl md:text-8xl text-primary opacity-80" style={{ fontVariationSettings: "'FILL' 1" }} animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
                 favorite
               </motion.span>
               <div className="w-20 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
@@ -150,13 +172,45 @@ export function PackingView({ onComplete }: PackingViewProps) {
           <motion.div className="absolute inset-0 bg-primary/10 rounded-[3rem] blur-[60px]" animate={{ opacity: [0.3, 0.6, 0.3], scale: [0.9, 1.1, 0.9] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} />
         </motion.div>
 
-        <motion.div className="mt-10 md:mt-16 text-center px-4 max-w-2xl" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }}>
-          <h1 className="font-headline font-light text-2xl md:text-4xl tracking-[0.14em] md:tracking-[0.2em] text-on-surface/90 leading-relaxed">
+        <motion.div className="mt-8 md:mt-12 text-center px-4 w-full" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }}>
+          <h1 className="font-headline font-light text-3xl md:text-5xl tracking-[0.14em] md:tracking-[0.2em] text-on-surface/90 leading-relaxed drop-shadow-lg">
             正在打包你的情绪...
           </h1>
-          <p className="mt-3 md:mt-6 font-headline font-light text-xs md:text-lg tracking-[0.24em] md:tracking-[0.34em] text-primary/40 uppercase">
-            情感快递，穿越时空隧道
-          </p>
+          
+          <div className="mt-10 md:mt-14 flex justify-center w-full min-h-[220px]">
+            <div className="flex flex-col items-start gap-5 md:gap-7 text-left">
+              {AI_PROCESS_STEPS.map((step, index) => {
+                if (index > stepIndex) return null;
+                const isCompleted = index < stepIndex;
+                const isActive = index === stepIndex;
+
+                return (
+                  <motion.div
+                    key={step}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ type: "spring", stiffness: 100, damping: 15 }}
+                    className={`flex items-center gap-4 md:gap-5 font-mono text-base md:text-2xl tracking-[0.15em] ${
+                      isCompleted ? "text-white/30" : "text-primary/95 font-medium drop-shadow-md"
+                    }`}
+                  >
+                    <div className="w-8 md:w-10 flex justify-center">
+                      {isCompleted ? (
+                        <span className="material-symbols-outlined text-green-400/80 text-xl md:text-3xl">
+                          check_circle
+                        </span>
+                      ) : (
+                        <span className="w-3 h-3 md:w-5 md:h-5 bg-primary rounded-full animate-ping shadow-[0_0_15px_rgba(157,133,255,0.8)]" />
+                      )}
+                    </div>
+                    <span className={isActive ? "animate-pulse" : ""}>
+                      {step}
+                    </span>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
         </motion.div>
 
         <div className="absolute bottom-6 md:bottom-10 flex flex-col items-center gap-2 md:gap-4 opacity-40">

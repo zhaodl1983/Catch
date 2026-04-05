@@ -17,7 +17,7 @@ export function Hero() {
         <br />
         <span className="inline-block mt-2 md:mt-3">你们俩</span>
       </h1>
-      <p className="text-white/55 font-body font-light text-base md:text-xl tracking-[0.18em] md:tracking-breath max-w-4xl mx-auto line-height-relaxed opacity-65">
+      <p className="text-white/55 font-body font-light text-xl md:text-3xl tracking-[0.18em] md:tracking-breath max-w-4xl mx-auto line-height-relaxed opacity-65">
         等清晨的阳光，和懂你的人一起温柔拆开。
       </p>
     </motion.div>

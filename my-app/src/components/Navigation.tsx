@@ -39,15 +39,38 @@ export function Navigation() {
       >
         <button
           onClick={() => setCurrentState("home")}
-          className="text-3xl md:text-4xl logo-serif uppercase tracking-[0.25em] text-ethereal-lavender cursor-pointer transition-opacity hover:opacity-80 pointer-events-auto"
+          className="text-5xl md:text-6xl logo-serif uppercase tracking-[0.25em] text-ethereal-lavender cursor-pointer transition-opacity hover:opacity-80 pointer-events-auto"
         >
           Catch
         </button>
 
-        <div className="flex items-center gap-4 md:gap-7 pointer-events-auto">
+        <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center p-1.5 rounded-full bg-white/[0.05] border border-white/15 pointer-events-auto backdrop-blur-md shadow-lg shadow-black/20 gap-1.5">
+          <button
+            onClick={() => setCurrentRole("girlfriend")}
+            className={`px-9 py-3.5 rounded-full text-sm md:text-base tracking-[0.22em] uppercase transition-all ${
+              currentRole === "girlfriend"
+                ? "bg-primary/30 text-primary"
+                : "text-white/40 hover:text-white/80 hover:bg-white/5"
+            }`}
+          >
+            林冉
+          </button>
+          <button
+            onClick={() => setCurrentRole("boyfriend")}
+            className={`px-9 py-3.5 rounded-full text-sm md:text-base tracking-[0.22em] uppercase transition-all ${
+              currentRole === "boyfriend"
+                ? "bg-secondary/30 text-secondary"
+                : "text-white/40 hover:text-white/80 hover:bg-white/5"
+            }`}
+          >
+            宇航
+          </button>
+        </div>
+
+        <div className="flex items-center pointer-events-auto">
           <button
             onClick={openProfile}
-            className="w-16 h-16 md:w-20 md:h-20 rounded-full border border-white/10 overflow-hidden bg-gradient-to-br from-white/5 to-transparent hover:border-primary/40 transition-all duration-500 shadow-2xl"
+            className="w-24 h-24 md:w-32 md:h-32 rounded-full border-2 border-white/15 overflow-hidden bg-gradient-to-br from-white/5 to-transparent hover:border-primary/50 transition-all duration-500 shadow-2xl"
             aria-label="Open profile settings"
           >
             {activeProfile.avatarImage ? (
@@ -57,7 +80,7 @@ export function Navigation() {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <span className="w-full h-full flex items-center justify-center text-lg md:text-xl">
+              <span className="w-full h-full flex items-center justify-center text-3xl md:text-4xl">
                 {activeProfile.avatarEmoji}
               </span>
             )}

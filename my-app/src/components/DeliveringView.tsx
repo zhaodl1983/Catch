@@ -58,46 +58,46 @@ export function DeliveringView({ onComplete }: DeliveringViewProps) {
       </header>
 
       <main className="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 md:px-6 py-28 md:py-32 overflow-y-auto no-scrollbar">
-        <div className="relative w-full max-w-4xl flex flex-col items-center">
-          <div className="relative w-full h-64 md:h-96 flex items-center justify-between px-6 sm:px-12 md:px-24">
-            <motion.div className="relative" initial={{ x: -50, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.8, delay: 0.2 }}>
-              <div className="w-16 h-16 md:w-28 md:h-28 rounded-full bg-secondary/15 flex items-center justify-center border border-secondary/20 backdrop-blur-3xl shadow-[0_0_60px_rgba(255,182,146,0.3)]">
-                <span className="material-symbols-outlined text-secondary text-4xl md:text-6xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+        <div className="relative w-full max-w-6xl flex flex-col items-center">
+          <div className="relative w-full h-80 md:h-[32rem] flex items-center px-6 sm:px-12 md:px-24">
+            <motion.div className="relative flex-shrink-0 z-10" initial={{ x: -50, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.8, delay: 0.2 }}>
+              <div className="w-20 h-20 md:w-40 md:h-40 rounded-full bg-secondary/15 flex items-center justify-center border border-secondary/20 backdrop-blur-3xl shadow-[0_0_80px_rgba(255,182,146,0.3)]">
+                <span className="material-symbols-outlined text-secondary text-5xl md:text-[5rem]" style={{ fontVariationSettings: "'FILL' 1" }}>
                   wb_sunny
                 </span>
               </div>
-              <div className="absolute -bottom-10 md:-bottom-14 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
-                <p className="font-serif text-secondary text-base md:text-2xl italic tracking-wide">北京</p>
-                <p className="hidden md:block text-xs font-label font-light text-secondary/60 tracking-wider mt-1.5">正在投递你的情感包裹</p>
+              <div className="absolute -bottom-12 md:-bottom-20 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
+                <p className="font-serif text-secondary text-xl md:text-4xl italic tracking-widest font-semibold">北京</p>
+                <p className="hidden md:block text-sm md:text-lg font-label font-light text-secondary/70 tracking-[0.2em] mt-3">正在投递你的情感包裹</p>
               </div>
             </motion.div>
 
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[55%] h-[1px] bg-gradient-to-r from-secondary/40 via-primary/30 to-primary/40 shadow-[0_0_15px_rgba(202,190,255,0.1)]">
+            <div className="relative flex-1 h-[2px] bg-gradient-to-r from-secondary/40 via-primary/30 to-primary/40 shadow-[0_0_20px_rgba(202,190,255,0.2)] mx-4 md:mx-8 z-0">
               <motion.div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style={{ left: `${progress}%` }}>
-                <div className="absolute bottom-full mb-2 md:mb-3 px-2.5 md:px-3.5 py-1 rounded-full bg-surface-container-low/40 backdrop-blur-3xl border border-white/10 shadow-2xl flex items-center justify-center">
-                  <span className="text-xs md:text-sm font-label font-medium text-primary-fixed leading-none tracking-tighter">{progress}%</span>
+                <div className="absolute bottom-full mb-3 md:mb-5 px-4 md:px-6 py-2 md:py-3 rounded-[1rem] md:rounded-[1.5rem] bg-surface-container-low/40 backdrop-blur-3xl border border-white/10 shadow-2xl flex items-center justify-center">
+                  <span className="text-base md:text-2xl font-label font-medium text-primary-fixed leading-none tracking-wider">{progress}%</span>
                 </div>
-                <motion.div className="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-primary flex items-center justify-center" style={{ boxShadow: "0 0 20px #cabeff" }} animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 1.5, repeat: Infinity }}>
-                  <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                <motion.div className="w-4 h-4 md:w-6 md:h-6 rounded-full bg-primary flex items-center justify-center" style={{ boxShadow: "0 0 30px #cabeff" }} animate={{ scale: [1, 1.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }}>
+                  <div className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-white animate-pulse" />
                 </motion.div>
               </motion.div>
             </div>
 
-            <motion.div className="relative" initial={{ x: 50, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.8, delay: 0.4 }}>
-              <div className="w-16 h-16 md:w-28 md:h-28 rounded-full bg-primary/15 flex items-center justify-center border border-primary/20 backdrop-blur-3xl shadow-[0_0_60px_rgba(202,190,255,0.4)]">
-                <span className="material-symbols-outlined text-primary-fixed text-4xl md:text-6xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+            <motion.div className="relative flex-shrink-0 z-10" initial={{ x: 50, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.8, delay: 0.4 }}>
+              <div className="w-20 h-20 md:w-40 md:h-40 rounded-full bg-primary/15 flex items-center justify-center border border-primary/20 backdrop-blur-3xl shadow-[0_0_80px_rgba(202,190,255,0.4)]">
+                <span className="material-symbols-outlined text-primary-fixed text-5xl md:text-[5rem]" style={{ fontVariationSettings: "'FILL' 1" }}>
                   nights_stay
                 </span>
               </div>
-              <div className="absolute -bottom-10 md:-bottom-14 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
-                <p className="font-serif text-primary-fixed text-base md:text-2xl italic tracking-wide">硅谷</p>
-                <p className="hidden md:block text-xs font-label font-light text-primary-fixed/60 tracking-wider mt-1.5">正在接受你的情感包裹</p>
+              <div className="absolute -bottom-12 md:-bottom-20 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
+                <p className="font-serif text-primary-fixed text-xl md:text-4xl italic tracking-widest font-semibold">硅谷</p>
+                <p className="hidden md:block text-sm md:text-lg font-label font-light text-primary-fixed/70 tracking-[0.2em] mt-3">正在接受你的情感包裹</p>
               </div>
             </motion.div>
           </div>
 
-          <motion.div className="mt-12 md:mt-28 text-center" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }}>
-            <h1 className="font-headline italic text-2xl sm:text-3xl md:text-7xl text-primary-fixed tracking-tight opacity-90 mb-2 md:mb-4">
+          <motion.div className="mt-16 md:mt-32 text-center" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }}>
+            <h1 className="font-headline italic text-3xl sm:text-4xl md:text-[5.5rem] tracking-tight leading-[1.2] text-primary-fixed opacity-90 mb-2 md:mb-5 drop-shadow-xl">
               正在将你的私语传向TA...
             </h1>
           </motion.div>

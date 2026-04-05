@@ -63,7 +63,7 @@ const voucherTemplates: VoucherTemplate[] = [
 // AI 推荐标签组件
 function AIRecommendedBadge() {
   return (
-    <div className="absolute -top-2 -right-2 px-2 py-0.5 rounded-full bg-primary/30 border border-primary/40 text-[10px] text-primary font-medium tracking-wider">
+    <div className="absolute -top-3 -right-3 px-4 py-1 rounded-full bg-primary/30 border border-primary/40 text-xs md:text-sm text-primary font-medium tracking-wider shadow-lg">
       AI 推荐
     </div>
   );
@@ -177,17 +177,17 @@ export function VoucherGenerator({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto no-scrollbar"
+            className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto no-scrollbar"
           >
             {/* Glass Card */}
-            <div className="relative bg-surface-container-low/60 backdrop-blur-3xl border border-white/10 rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 shadow-2xl shadow-black/40">
+            <div className="relative bg-surface-container-low/60 backdrop-blur-3xl border border-white/10 rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 shadow-2xl shadow-black/40">
               {/* Header */}
-              <div className="flex items-center justify-between mb-8 md:mb-12">
+              <div className="flex items-center justify-between mb-10 md:mb-16">
                 <div className="flex items-center gap-4">
-                  <span className="material-symbols-outlined text-primary text-2xl md:text-3xl">
+                  <span className="material-symbols-outlined text-primary text-4xl md:text-5xl">
                     redeem
                   </span>
-                  <h2 className="text-on-surface font-headline text-xl md:text-3xl tracking-[0.1em]">
+                  <h2 className="text-on-surface font-headline text-3xl md:text-5xl tracking-[0.1em]">
                     时空兑换券
                   </h2>
                 </div>
@@ -202,14 +202,14 @@ export function VoucherGenerator({
               {!generated ? (
                 <div className="space-y-8 md:space-y-12">
                   {/* Template Selection */}
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     {isAIRecommended && (
-                      <div className="flex items-center gap-3 px-1">
-                        <span className="material-symbols-outlined text-primary text-lg">auto_awesome</span>
-                        <span className="text-primary/80 text-sm font-medium tracking-wide">AI 根据她的情绪和爱好为你推荐</span>
+                      <div className="flex items-center gap-3 px-2">
+                        <span className="material-symbols-outlined text-primary text-xl md:text-2xl">auto_awesome</span>
+                        <span className="text-primary/80 text-lg md:text-xl font-medium tracking-[0.15em]">AI 根据她的情绪和爱好为你推荐</span>
                       </div>
                     )}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                       {isLoading ? (
                         // Loading skeleton
                         Array.from({ length: 4 }).map((_, index) => (
@@ -218,11 +218,11 @@ export function VoucherGenerator({
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.05, duration: 0.5 }}
-                            className="p-4 md:p-6 rounded-2xl border border-white/10 bg-white/[0.03]"
+                            className="p-6 md:p-8 rounded-[2rem] border border-white/10 bg-white/[0.03]"
                           >
-                            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/5 animate-pulse mb-3" />
-                            <div className="h-4 bg-white/5 animate-pulse rounded mb-2" />
-                            <div className="h-3 bg-white/5 animate-pulse rounded w-3/4" />
+                            <div className="w-14 h-14 md:w-20 md:h-20 rounded-full bg-white/5 animate-pulse mb-6" />
+                            <div className="h-6 bg-white/5 animate-pulse rounded mb-4" />
+                            <div className="h-4 bg-white/5 animate-pulse rounded w-3/4" />
                           </motion.div>
                         ))
                       ) : (
@@ -233,7 +233,7 @@ export function VoucherGenerator({
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.05, duration: 0.5 }}
                             onClick={() => handleSelectVoucher(voucher)}
-                            className={`group relative p-4 md:p-6 rounded-2xl border transition-all duration-500 text-left ${
+                            className={`group relative p-6 md:p-8 rounded-[2rem] border transition-all duration-500 text-left ${
                               (externalSelectedVoucher?.id === voucher.id || selectedTemplate?.id === voucher.id)
                                 ? `bg-white/[0.08] ${borderColorClass(voucher.color)} shadow-lg`
                                 : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06] hover:border-white/20"
@@ -242,19 +242,19 @@ export function VoucherGenerator({
                             {isAIRecommended && 'reasoning' in voucher && voucher.reasoning && (
                               <AIRecommendedBadge />
                             )}
-                            <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br ${colorClass(voucher.color)} flex items-center justify-center mb-3`}>
-                              <span className="material-symbols-outlined text-lg md:text-xl">
+                            <div className={`w-14 h-14 md:w-20 md:h-20 rounded-full bg-gradient-to-br ${colorClass(voucher.color)} flex items-center justify-center mb-5`}>
+                              <span className="material-symbols-outlined text-2xl md:text-4xl">
                                 {voucher.icon}
                               </span>
                             </div>
-                            <h3 className="text-on-surface text-sm md:text-base font-medium tracking-wide mb-1">
+                            <h3 className="text-on-surface text-lg md:text-2xl font-medium tracking-wide mb-2 leading-tight">
                               {voucher.title}
                             </h3>
-                            <p className="text-on-surface-variant text-xs opacity-60">
+                            <p className="text-on-surface-variant text-sm md:text-base opacity-70 leading-relaxed">
                               {voucher.subtitle}
                             </p>
                             {isAIRecommended && 'reasoning' in voucher && voucher.reasoning && (
-                              <p className="mt-2 text-primary/50 text-[10px] italic">
+                              <p className="mt-4 text-primary/60 text-xs md:text-sm italic">
                                 {voucher.reasoning}
                               </p>
                             )}
@@ -275,16 +275,16 @@ export function VoucherGenerator({
                         value={customContent}
                         onChange={(e) => setCustomContent(e.target.value)}
                         placeholder="写下你的专属承诺..."
-                        className="w-full bg-white/[0.04] border border-white/15 rounded-2xl p-4 md:p-6 text-on-surface placeholder:text-on-surface-variant/40 resize-none outline-none focus:border-primary/50 transition-colors"
+                        className="w-full bg-white/[0.04] border border-white/15 rounded-[2rem] p-6 md:p-8 text-on-surface text-lg md:text-2xl placeholder:text-on-surface-variant/40 resize-none outline-none focus:border-primary/50 transition-colors"
                         rows={3}
                       />
-                      <div className="flex justify-center">
+                      <div className="flex justify-center mt-6">
                         <motion.button
                           onClick={handleConfirmCustomVoucher}
                           disabled={!customContent.trim()}
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
-                          className="px-8 py-3 rounded-full bg-primary/20 border border-primary/30 text-primary text-sm tracking-wider uppercase hover:bg-primary/30 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="px-10 py-4 rounded-full bg-primary/20 border border-primary/30 text-primary text-base tracking-wider uppercase hover:bg-primary/30 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           确认选择
                         </motion.button>

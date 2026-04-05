@@ -52,20 +52,20 @@ export function ReceivedPackageView({ onOpen }: ReceivedPackageViewProps) {
           </motion.div>
         </motion.div>
 
-        <motion.div className="relative z-10 text-center space-y-5 md:space-y-8 max-w-4xl" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3, duration: 0.8 }}>
-          <h1 className="text-3xl md:text-6xl lg:text-7xl font-serif italic text-primary-fixed tracking-[0.08em] md:tracking-[0.12em] leading-tight drop-shadow-sm px-4">你有一封来自TA的情感包裹</h1>
-          <p className="text-base md:text-2xl font-light text-on-surface-variant/80 tracking-[0.1em] md:tracking-[0.24em] px-6 leading-relaxed max-w-2xl mx-auto">静静漂流了整个夜晚，正等待着被你温柔拆开。</p>
+        <motion.div className="relative z-10 text-center space-y-6 md:space-y-10 max-w-6xl" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3, duration: 0.8 }}>
+          <h1 className="text-4xl md:text-[5rem] lg:text-[6.5rem] font-serif italic text-primary-fixed tracking-[0.1em] md:tracking-[0.15em] leading-[1.3] drop-shadow-xl px-4">你有一封来自TA的情感包裹</h1>
+          <p className="text-xl md:text-3xl font-light text-on-surface-variant/80 tracking-[0.15em] md:tracking-[0.25em] px-6 leading-relaxed max-w-4xl mx-auto">静静漂流了整个夜晚，正等待着被你温柔拆开。</p>
         </motion.div>
 
-        <motion.div className="relative z-10 mt-10 md:mt-20" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }}>
+        <motion.div className="relative z-10 mt-14 md:mt-24" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }}>
           <motion.button
             onClick={onOpen}
-            className="group relative px-14 py-5 rounded-full border border-tertiary-fixed/30 bg-white/5 backdrop-blur-xl transition-all duration-700 hover:bg-tertiary-fixed/10 hover:border-tertiary-fixed/60 shadow-2xl cursor-pointer"
-            style={{ boxShadow: "0 0 30px rgba(233,196,0,0.1)" }}
-            whileHover={{ boxShadow: "0 0 40px rgba(233,196,0,0.2)" }}
+            className="group relative px-16 md:px-24 py-6 md:py-8 rounded-full border border-tertiary-fixed/30 bg-white/5 backdrop-blur-xl transition-all duration-700 hover:bg-tertiary-fixed/10 hover:border-tertiary-fixed/60 shadow-2xl cursor-pointer"
+            style={{ boxShadow: "0 0 30px rgba(233,196,0,0.15)" }}
+            whileHover={{ boxShadow: "0 0 50px rgba(233,196,0,0.3)" }}
             whileTap={{ scale: 0.95 }}
           >
-            <span className="relative z-10 text-tertiary-fixed font-light tracking-[0.28em] md:tracking-[0.36em] text-base md:text-xl">点击拆开</span>
+            <span className="relative z-10 text-tertiary-fixed font-light tracking-[0.3em] md:tracking-[0.4em] text-xl md:text-3xl">点击拆开</span>
             <div className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-tertiary-fixed/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
           </motion.button>
         </motion.div>

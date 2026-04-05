@@ -6,7 +6,7 @@ import { useMemo, useRef, useState } from "react";
 type MoodType = "normal" | "happy" | "sad" | "angry";
 
 interface ConversationLine {
-  from: "林冉" | "宇航";
+  from: "林冉" | "宇航" | "宇航的赛博回响";
   role: "sender" | "receiver";
   content: string;
   time: string;
@@ -31,37 +31,39 @@ interface TimelineItem {
 
 const timelineData: TimelineItem[] = [
   {
-    id: "2026-04-11-0200",
+    id: "2026-04-06-0200",
     mood: "angry",
     moodLabel: "生气",
     moodIcon: "mood_bad",
-    date: "2026.04.11",
+    date: "2026.04.06",
     time: "02:00",
     summary: "哎，收到你的怒火啦，我已经把它们都锁进防爆箱。先去喝杯全糖波霸消消火。",
     conversation: [
       { from: "林冉", role: "sender", time: "02:00", content: "啊啊啊！这届甲方真的是绝了，需求改了十遍又改回来了！我现在只想吨吨吨一杯全糖波霸奶茶，把火压下去！气炸了！🤬" },
-      { from: "宇航", role: "receiver", time: "09:00", content: "宝，我在硅谷算出你现在需要糖分。已经写个脚本帮把那个限量版盲盒抢到了。🎁" },
+      { from: "宇航的赛博回响", role: "receiver", time: "02:00", content: "检测到极限情绪波动，我是宇航留存的精神切片，这里有稳稳的情感垫子，我先接住了。" },
+      { from: "宇航", role: "receiver", time: "10:30", content: "宝，我刚开完懂王的会，算出你现在需要糖分。已经写个脚本帮把那个限量版盲盒抢到了。🎁" },
     ],
   },
   {
-    id: "2026-04-09-1930",
+    id: "2026-04-04-1930",
     mood: "sad",
     moodLabel: "难过",
     moodIcon: "sentiment_sad",
-    date: "2026.04.09",
+    date: "2026.04.04",
     time: "19:30",
     summary: "哎，收到你的委屈啦，稳稳接住。他那边现在正傍晚，如果他在肯定会给你披件外套。",
     conversation: [
       { from: "林冉", role: "sender", time: "19:30", content: "刚加完班回家，北京下雨了，好冷。突然好想你，好想你做的黄焖鸡。这个城市太大了，有时候觉得自己好渺小啊。😔" },
-      { from: "宇航", role: "receiver", time: "12:30", content: "昨晚经历了崩溃的加班？收到你的委屈啦。我现在正在为你复刻‘赛博黄焖鸡’，等它跨越时空来抱抱你。🍗" },
+      { from: "宇航的赛博回响", role: "receiver", time: "19:30", content: "哪怕相隔 9500 公里，我也能感受到你的失落。你的委屈我全都收下了，我抱不到你，但你可以抱抱那个大熊。" },
+      { from: "宇航", role: "receiver", time: "23:00", content: "刚在硅谷睡醒看到消息，收到你的委屈啦。我现在正在为你复刻‘赛博黄焖鸡’，下个月回去给你做。🍗" },
     ],
   },
   {
-    id: "2026-04-05-1000",
+    id: "2026-03-31-1000",
     mood: "normal",
     moodLabel: "普通",
     moodIcon: "sentiment_neutral",
-    date: "2026.04.05",
+    date: "2026.03.31",
     time: "10:00",
     summary: "收到这份深夜的碳水诱惑啦！帮你稳稳封存，等她明天早上醒来，让她也闻闻硅谷的可颂香气。",
     conversation: [
@@ -70,27 +72,28 @@ const timelineData: TimelineItem[] = [
     ],
   },
   {
-    id: "2026-04-04-2230",
+    id: "2026-03-30-2230",
     mood: "happy",
     moodLabel: "开心",
     moodIcon: "sentiment_excited",
-    date: "2026.04.04",
+    date: "2026.03.30",
     time: "22:30",
     summary: "她说终于把最难的提案改完了，想听你夸一句。",
     isActive: true,
     conversation: [
       { from: "林冉", role: "sender", time: "22:30", content: "提案终稿终于过了，我现在只想听一句‘你超棒’。" },
-      { from: "宇航", role: "receiver", time: "22:31", content: "你一直都超棒，今天更是 MVP。" },
-      { from: "林冉", role: "sender", time: "22:33", content: "那我奖励自己一杯奶茶，也分你一半快乐。" },
-      { from: "宇航", role: "receiver", time: "22:34", content: "成交，我负责把这份快乐保存到明天早上。" },
+      { from: "宇航的赛博回响", role: "receiver", time: "22:30", content: "就知道我的宝贝最优秀了！这份喜悦我已经妥善封存，等他一睁眼就能接收到。" },
+      { from: "宇航", role: "receiver", time: "23:15", content: "你一直都超棒，今天更是 MVP。给你点赞！" },
+      { from: "林冉", role: "sender", time: "23:20", content: "那我奖励自己一杯奶茶，也分你一半快乐。" },
+      { from: "宇航", role: "receiver", time: "23:25", content: "成交，今天硅谷的清晨特别美，分享给你这份好心情。" },
     ],
   },
   {
-    id: "2026-04-03-2012",
+    id: "2026-03-29-2012",
     mood: "normal",
     moodLabel: "普通",
     moodIcon: "sentiment_neutral",
-    date: "2026.04.03",
+    date: "2026.03.29",
     time: "20:12",
     summary: "下班地铁上同步今天琐事，约好周末一起吃火锅。",
     conversation: [
@@ -101,11 +104,11 @@ const timelineData: TimelineItem[] = [
     ],
   },
   {
-    id: "2026-04-02-2356",
+    id: "2026-03-28-2356",
     mood: "sad",
     moodLabel: "难过",
     moodIcon: "sentiment_sad",
-    date: "2026.04.02",
+    date: "2026.03.28",
     time: "23:56",
     summary: "她被需求临时推翻，情绪低落，你陪她复盘到深夜。",
     conversation: [
@@ -116,11 +119,11 @@ const timelineData: TimelineItem[] = [
     ],
   },
   {
-    id: "2026-04-01-1918",
+    id: "2026-03-27-1918",
     mood: "angry",
     moodLabel: "生气",
     moodIcon: "mood_bad",
-    date: "2026.04.01",
+    date: "2026.03.27",
     time: "19:18",
     summary: "因为误会短暂冷场，后来把话说开，情绪缓和。",
     conversation: [
@@ -131,11 +134,11 @@ const timelineData: TimelineItem[] = [
     ],
   },
   {
-    id: "2026-03-20-travel",
+    id: "2026-03-15-travel",
     mood: "happy",
     moodLabel: "开心",
     moodIcon: "sentiment_excited",
-    date: "2026.03.20",
+    date: "2026.03.15",
     time: "14:00",
     summary: "真美好啊，这些甜蜜的记忆我已经妥善保管，随时可以重温。",
     conversation: [
@@ -276,18 +279,18 @@ export function OrbitTimeline() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 12 }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute z-30 right-full mr-9 top-1/2 -translate-y-1/2 w-[380px] px-5 py-4 bg-white/[0.06] backdrop-blur-2xl border border-white/12 rounded-2xl shadow-2xl shadow-black/30"
+                className="absolute z-30 right-full mr-9 top-1/2 -translate-y-1/2 w-[480px] px-8 py-6 bg-white/[0.06] backdrop-blur-2xl border border-white/12 rounded-3xl shadow-2xl shadow-black/30"
               >
-                <div className="flex items-center gap-2">
-                  <span className={`material-symbols-outlined ${moodColor(hoveredItem.mood)} text-lg`}>
+                <div className="flex items-center gap-3">
+                  <span className={`material-symbols-outlined ${moodColor(hoveredItem.mood)} text-2xl`}>
                     {hoveredItem.moodIcon}
                   </span>
-                  <span className="text-sm tracking-[0.2em] uppercase text-white/90">{hoveredItem.moodLabel}</span>
+                  <span className="text-lg tracking-[0.25em] uppercase text-white/90 font-medium">{hoveredItem.moodLabel}</span>
                 </div>
-                <p className="mt-2 text-xs text-white/65 tracking-[0.15em]">
+                <p className="mt-3 text-base text-white/65 tracking-[0.2em]">
                   {hoveredItem.date} {hoveredItem.time}
                 </p>
-                <p className="mt-2 text-sm text-white/82 leading-relaxed">{hoveredItem.summary}</p>
+                <p className="mt-4 text-lg md:text-xl text-white/85 leading-relaxed font-light">{hoveredItem.summary}</p>
               </motion.div>
             ) : null}
           </AnimatePresence>
@@ -309,32 +312,32 @@ export function OrbitTimeline() {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: "100%", opacity: 0.85 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:flex fixed right-0 top-0 h-screen w-[min(60vw,920px)] z-50 bg-surface-container-low/88 backdrop-blur-3xl border-l border-white/10 px-12 xl:px-16 py-14 flex-col"
+              className="hidden lg:flex fixed right-0 top-0 h-screen w-[min(70vw,1200px)] z-50 bg-surface-container-low/88 backdrop-blur-3xl border-l border-white/10 px-16 xl:px-24 py-20 flex-col"
             >
-              <div className="flex items-start justify-between gap-6">
+              <div className="flex items-start justify-between gap-8">
                 <div>
-                  <p className="text-xs tracking-[0.28em] uppercase text-white/55">上一次互动回忆</p>
-                  <h3 className="mt-3 text-4xl font-headline italic text-ethereal-lavender">{selectedItem.date} {selectedItem.time}</h3>
-                  <div className="mt-4 flex items-center gap-3">
-                    <span className={`material-symbols-outlined text-2xl ${moodColor(selectedItem.mood)}`}>{selectedItem.moodIcon}</span>
+                  <p className="text-lg md:text-xl tracking-[0.3em] font-light uppercase text-white/60 mb-2">上一次互动回忆</p>
+                  <h3 className="mt-4 text-5xl md:text-7xl font-headline italic text-ethereal-lavender font-light tracking-wide">{selectedItem.date} {selectedItem.time}</h3>
+                  <div className="mt-8 flex items-center gap-4">
+                    <span className={`material-symbols-outlined text-4xl ${moodColor(selectedItem.mood)}`}>{selectedItem.moodIcon}</span>
                     <span
-                      className={`text-sm px-4 py-1.5 rounded-full border tracking-[0.18em] ${moodTagColor(selectedItem.mood)}`}
+                      className={`text-xl px-6 py-2 rounded-full border tracking-[0.2em] ${moodTagColor(selectedItem.mood)} font-medium`}
                     >
                       {selectedItem.moodLabel}
                     </span>
                   </div>
-                  <p className="mt-4 max-w-xl text-base text-white/72 leading-relaxed">{selectedItem.summary}</p>
+                  <p className="mt-8 max-w-4xl text-xl md:text-2xl text-white/80 leading-[1.8] font-light">{selectedItem.summary}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedId(null)}
-                  className="w-10 h-10 rounded-full border border-white/20 text-white/70 hover:text-white hover:bg-white/10 transition cursor-pointer"
+                  className="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition cursor-pointer flex-shrink-0"
                 >
-                  <span className="material-symbols-outlined text-2xl">close</span>
+                  <span className="material-symbols-outlined text-4xl">close</span>
                 </button>
               </div>
 
-              <div className="mt-8 h-px bg-gradient-to-r from-white/0 via-white/20 to-white/0" />
+              <div className="mt-12 h-[2px] bg-gradient-to-r from-white/0 via-white/20 to-white/0" />
 
               <div className="mt-8 flex-1 overflow-y-auto no-scrollbar space-y-5 pr-3">
                 {selectedItem.conversation.map((line) => {
@@ -342,23 +345,23 @@ export function OrbitTimeline() {
                   const avatarSrc = conversationAvatars[line.role];
                   return (
                     <div key={`${line.from}-${line.time}-${line.content.slice(0, 8)}`} className={`flex ${isSender ? "justify-start" : "justify-end"}`}>
-                      <div className={`flex items-end gap-3 ${isSender ? "flex-row" : "flex-row-reverse"}`}>
+                      <div className={`flex items-end gap-5 ${isSender ? "flex-row" : "flex-row-reverse"}`}>
                         <img
                           src={avatarSrc}
                           alt={line.from}
-                          className="w-11 h-11 rounded-full object-cover border border-white/20 shadow-[0_4px_16px_rgba(0,0,0,0.35)] shrink-0"
+                          className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border border-white/20 shadow-[0_4px_16px_rgba(0,0,0,0.35)] shrink-0"
                         />
                         <div
-                          className={`max-w-[82%] rounded-2xl px-4 py-3 border backdrop-blur-xl ${isSender
-                              ? "bg-primary/10 border-primary/25 text-white/90"
-                              : "bg-secondary/10 border-secondary/25 text-white/88"
+                          className={`max-w-[85%] rounded-[2rem] px-8 py-6 border backdrop-blur-xl ${isSender
+                              ? "bg-primary/10 border-primary/25 text-white/95"
+                              : "bg-secondary/10 border-secondary/25 text-white/95"
                             }`}
                         >
-                          <div className="flex items-center justify-between gap-4 text-xs text-white/55 tracking-[0.12em]">
+                          <div className="flex items-center justify-between gap-6 text-sm md:text-base md:text-lg text-white/60 tracking-[0.15em] font-medium font-label">
                             <span>{line.from}</span>
                             <span>{line.time}</span>
                           </div>
-                          <p className="mt-2 text-base leading-[1.8]">{line.content}</p>
+                          <p className="mt-4 text-xl md:text-2xl leading-[1.8] font-light">{line.content}</p>
                         </div>
                       </div>
                     </div>
