@@ -115,34 +115,34 @@ export function OpenedPackageView({ onReply, emotionContent }: OpenedPackageView
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#030305_90%)]" />
       </div>
 
-      <main className="relative z-10 h-full flex flex-col items-center justify-center px-5 md:px-12 py-20 md:py-24 gap-12 md:gap-20 overflow-y-auto no-scrollbar">
+      <main className="relative z-10 h-full flex flex-col items-center justify-center px-5 md:px-12 py-12 md:py-16 gap-8 md:gap-12 overflow-y-auto no-scrollbar">
         <motion.section 
           className="max-w-6xl w-full text-center" 
           initial={{ y: 30, opacity: 0 }} 
           animate={{ y: 0, opacity: 1 }} 
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="space-y-6 md:space-y-12">
+          <div className="space-y-4 md:space-y-8">
             <div className="flex justify-center">
               <div className="w-32 h-[1px] bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
             </div>
-            <h1 className="font-headline text-4xl sm:text-6xl md:text-7xl lg:text-[6rem] leading-[1.3] text-on-surface px-4 md:px-12 tracking-tight italic font-light" style={{ textShadow: "0 0 60px rgba(124, 93, 255, 0.4), 0 0 120px rgba(124, 93, 255, 0.15)" }}>
+            <h1 className="font-headline text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] leading-[1.3] text-on-surface px-4 md:px-12 tracking-tight italic font-light" style={{ textShadow: "0 0 60px rgba(124, 93, 255, 0.4), 0 0 120px rgba(124, 93, 255, 0.15)" }}>
               &ldquo;{emotionContent || "今天真的很累，但想到你也在努力，突然觉得世界又亮了一点。"}&rdquo;
             </h1>
-            <div className="flex flex-col items-center gap-4 mt-6">
-              <p className="text-on-surface-variant font-body text-sm md:text-xl tracking-[0.3em] md:tracking-[0.5em] uppercase opacity-50">来自 晨曦的远方</p>
+            <div className="flex flex-col items-center gap-3 mt-4">
+              <p className="text-on-surface-variant font-body text-xs md:text-lg tracking-[0.3em] md:tracking-[0.5em] uppercase opacity-50">来自 晨曦的远方</p>
               <div className="w-12 h-[1px] bg-white/10" />
             </div>
           </div>
         </motion.section>
 
-        <section className="w-full max-w-4xl space-y-10 md:space-y-16 flex flex-col items-center">
+        <section className="w-full max-w-4xl space-y-8 md:space-y-10 flex flex-col items-center">
           {/* Voucher Section */}
-          <div className="w-full space-y-6 md:space-y-10">
+          <div className="w-full space-y-5 md:space-y-8">
             <div className="flex items-center gap-4 md:gap-10 justify-center">
-              <div className="h-[1px] flex-1 max-w-[100px] bg-gradient-to-l from-white/20 to-transparent" />
-              <h2 className="text-on-surface-variant font-body text-xs md:text-base tracking-[0.22em] md:tracking-[0.4em] uppercase opacity-40 font-medium">发送时空兑换券</h2>
-              <div className="h-[1px] flex-1 max-w-[100px] bg-gradient-to-r from-white/20 to-transparent" />
+              <div className="h-[1px] flex-1 max-w-[80px] bg-gradient-to-l from-white/20 to-transparent" />
+              <h2 className="text-on-surface-variant font-body text-[10px] md:text-sm tracking-[0.22em] md:tracking-[0.4em] uppercase opacity-40 font-medium">发送时空兑换券</h2>
+              <div className="h-[1px] flex-1 max-w-[80px] bg-gradient-to-r from-white/20 to-transparent" />
             </div>
 
             {/* 错误提示 */}
@@ -233,15 +233,15 @@ export function OpenedPackageView({ onReply, emotionContent }: OpenedPackageView
               {!sent ? (
                 <motion.div key="reply-button" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full flex flex-col items-center">
                   {!showReply ? (
-                    <motion.button className="group relative overflow-hidden px-16 md:px-32 py-6 md:py-8 rounded-full bg-white/[0.05] border border-white/10 backdrop-blur-3xl transition-all duration-500 hover:bg-white/[0.1] hover:border-white/20 shadow-2xl cursor-pointer" onClick={() => setShowReply(true)} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <motion.button className="group relative overflow-hidden px-16 md:px-32 py-5 md:py-6 rounded-full bg-white/[0.05] border border-white/10 backdrop-blur-3xl transition-all duration-500 hover:bg-white/[0.1] hover:border-white/20 shadow-2xl cursor-pointer" onClick={() => setShowReply(true)} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                       <span className="text-on-surface font-body text-xl md:text-3xl font-light tracking-[0.4em] uppercase">立即回响</span>
                       <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </motion.button>
                   ) : (
                     <motion.div initial={{ opacity: 0, scale: 0.98, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} className="w-full max-w-5xl">
-                      <div className="bg-white/[0.06] backdrop-blur-3xl border border-white/15 rounded-[2.5rem] md:rounded-[4rem] p-8 md:p-14 flex items-end gap-6 md:gap-10 shadow-inner">
+                      <div className="bg-white/[0.06] backdrop-blur-3xl border border-white/15 rounded-[2.5rem] md:rounded-[4rem] p-6 md:p-10 flex items-end gap-6 md:gap-10 shadow-inner">
                         <textarea
-                          className="flex-1 bg-transparent border-none focus:ring-0 text-on-surface text-2xl md:text-4xl placeholder:text-on-surface-variant/30 resize-none py-4 outline-none font-light leading-relaxed"
+                          className="flex-1 bg-transparent border-none focus:ring-0 text-on-surface text-xl md:text-3xl placeholder:text-on-surface-variant/30 resize-none py-2 outline-none font-light leading-relaxed"
                           placeholder="写下你的治愈话语..."
                           rows={1}
                           autoFocus
