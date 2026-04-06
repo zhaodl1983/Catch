@@ -57,7 +57,7 @@ export function ReceivedPackageView({ onOpen }: ReceivedPackageViewProps) {
           <p className="text-xl md:text-3xl font-light text-on-surface-variant/80 tracking-[0.15em] md:tracking-[0.25em] px-6 leading-relaxed max-w-4xl mx-auto">静静漂流了整个夜晚，正等待着被你温柔拆开。</p>
         </motion.div>
 
-        <motion.div className="relative z-10 mt-14 md:mt-24" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }}>
+        <motion.div className="relative z-10 mt-14 md:mt-24 -translate-y-[30px]" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }}>
           <motion.button
             onClick={onOpen}
             className="group relative px-16 md:px-24 py-6 md:py-8 rounded-full border border-tertiary-fixed/30 bg-white/5 backdrop-blur-xl transition-all duration-700 hover:bg-tertiary-fixed/10 hover:border-tertiary-fixed/60 shadow-2xl cursor-pointer"
