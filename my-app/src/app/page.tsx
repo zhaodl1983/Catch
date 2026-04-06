@@ -71,6 +71,7 @@ export default function Home() {
     packageReady,
     packageRead,
     setCurrentState,
+    setCurrentRole,
     markPackageReady,
     emotionContent,
     sendReply,
@@ -98,9 +99,12 @@ export default function Home() {
   const handleReply = useCallback(
     (message: string) => {
       sendReply(message);
-      setTimeout(() => setCurrentState("home"), 1800);
+      setTimeout(() => {
+        setCurrentState("home");
+        setCurrentRole("girlfriend");
+      }, 1800);
     },
-    [sendReply, setCurrentState],
+    [sendReply, setCurrentState, setCurrentRole],
   );
 
   return (
